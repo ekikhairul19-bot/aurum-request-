@@ -1,0 +1,1646 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#eef2ec">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="description" content="Formulir permintaan Custom Web App, Custom Undangan Digital, dan konsultasi bersama AURUM Project.">
+<title>Form Request — AURUM Project</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="/config.js"></script>
+<style>
+  :root {
+    --lime: #a8e62f;
+    --lime-dark: #96d21f;
+    --lime-soft: #e9f8cc;
+    --green: #14532d;
+    --text: #1c2a22;
+    --muted: #6b7a72;
+    --bg: #eef2ec;
+    --card: #ffffff;
+    --line: #dfe6dc;
+    --error: #d93a3a;
+    --error-bg: #fff6f6;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+  body {
+    min-height: 100dvh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 560px; width: 100%; min-width: 0; margin: 0 auto; padding: 24px 16px 56px; }
+  [hidden] { display: none !important; }
+
+  /* Animasi halus saat berpindah tampilan */
+  @keyframes masuk {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .masuk { animation: masuk .28s ease both; }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  }
+
+  /* Header (area pemicu rahasia admin 5x tap tanpa mengubah tampilan) */
+  .hero-top {
+    display: inline-flex; align-items: center; gap: 12px;
+    user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+  }
+  .logo {
+    flex: 0 0 46px; width: 46px; height: 46px; border-radius: 14px;
+    background: var(--lime); color: var(--green);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 22px; overflow: hidden;
+    box-shadow: 0 6px 16px rgba(168, 230, 47, .4);
+  }
+  .logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .brand {
+    display: inline-block;
+    background: var(--card);
+    color: var(--green);
+    font-weight: 800;
+    letter-spacing: .06em;
+    font-size: 13px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 1.5px solid var(--line);
+  }
+  h1 { font-size: 26px; line-height: 1.25; margin: 18px 0 8px; font-weight: 800; color: var(--green); }
+  .lead { margin: 0 0 14px; color: var(--muted); font-size: 15px; }
+
+  /* Strip informasi afiliator di bagian atas (terlihat tanpa harus scroll ke bawah) */
+  .afil-strip {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    background: var(--lime-soft); border: 1.5px solid #cbe3b8; border-radius: 14px;
+    padding: 9px 12px; margin: 0 0 16px; font-size: 12.8px; color: var(--green);
+  }
+  .afil-strip-teks { line-height: 1.38; min-width: 0; }
+  .afil-strip-teks b { font-weight: 800; }
+  .afil-strip-btn {
+    flex: 0 0 auto; border: 0; background: var(--green); color: #fff;
+    font: inherit; font-size: 12.2px; font-weight: 800;
+    padding: 7px 12px; border-radius: 999px; cursor: pointer;
+    white-space: nowrap; transition: opacity .15s; text-decoration: none;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .afil-strip-btn:hover { opacity: .9; }
+
+  /* Kartu pilihan layanan */
+  .pilihan { display: grid; gap: 12px; }
+  .kartu-wrap {
+    background: var(--card);
+    border: 1.5px solid var(--line);
+    border-radius: 18px;
+    overflow: hidden;
+    min-width: 0;
+    transition: border-color .15s, transform .15s, box-shadow .15s;
+  }
+  .kartu-wrap:hover, .kartu-wrap:focus-within {
+    border-color: var(--green);
+    box-shadow: 0 6px 18px rgba(20, 83, 45, .10);
+    transform: translateY(-1px);
+  }
+  .kartu {
+    display: flex; align-items: center; gap: 14px;
+    width: 100%; text-align: left;
+    background: transparent; border: 0;
+    padding: 16px;
+    cursor: pointer;
+    font: inherit; color: inherit;
+    min-width: 0;
+  }
+  .kartu:focus-visible { outline: none; }
+  .kartu-isi { min-width: 0; flex: 1 1 auto; }
+  .kartu .ikon {
+    flex: 0 0 48px; height: 48px; border-radius: 14px;
+    background: var(--lime-soft); color: var(--green);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .kartu svg { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .kartu .judul { font-weight: 700; font-size: 16px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .kartu .badge-harga {
+    font-size: 11.5px; font-weight: 800; padding: 2px 9px; border-radius: 999px;
+    background: var(--lime-soft); color: var(--green);
+  }
+  .kartu .desc { color: var(--muted); font-size: 13.5px; margin-top: 3px; }
+  .kartu .panah { margin-left: auto; color: var(--muted); font-size: 20px; flex: 0 0 auto; }
+  .contoh {
+    display: block; padding: 10px 16px; border-top: 1px dashed var(--line);
+    background: #fafcf8; color: var(--green); font-size: 13.5px; font-weight: 700; text-decoration: none;
+  }
+  .contoh:hover { background: var(--lime-soft); }
+
+  /* Tautan cek status request klien */
+  .cek-status-bar {
+    margin-top: 14px;
+    text-align: center;
+  }
+  .btn-link-halus {
+    background: #fff; border: 1.5px solid var(--line); border-radius: 999px;
+    padding: 8px 16px; font: inherit; font-size: 13px; font-weight: 700;
+    color: var(--green); cursor: pointer; transition: border-color .15s, background .15s;
+  }
+  .btn-link-halus:hover { border-color: var(--green); background: var(--lime-soft); }
+
+  /* Cara kerja */
+  .blok { margin-top: 28px; }
+  .blok h3 { margin: 0 0 12px; font-size: 17px; font-weight: 800; color: var(--green); }
+  .cara { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .cara li {
+    display: flex; gap: 12px; align-items: flex-start;
+    background: var(--card); border: 1.5px solid var(--line); border-radius: 16px; padding: 12px 14px;
+    min-width: 0;
+  }
+  .cara .no {
+    flex: 0 0 30px; height: 30px; border-radius: 50%;
+    background: var(--lime); color: var(--green); font-weight: 800; font-size: 14px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .cara .jd { font-weight: 700; font-size: 14.5px; }
+  .cara .ds { color: var(--muted); font-size: 13px; }
+
+  /* Testimoni */
+  .testi-list {
+    display: flex; gap: 12px; overflow-x: auto; padding-bottom: 8px;
+    scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+    max-width: 100%;
+  }
+  .testi {
+    flex: 0 0 82%; scroll-snap-align: start; min-width: 0;
+    background: var(--card); border: 1.5px solid var(--line); border-radius: 18px; padding: 16px;
+  }
+  .testi .kutip { font-size: 14.5px; margin: 0 0 12px; white-space: pre-wrap; word-break: break-word; }
+  .testi .nama { font-weight: 800; font-size: 14px; }
+  .testi .peran { color: var(--muted); font-size: 12.5px; }
+
+  /* FAQ Singkat */
+  .faq-list { display: grid; gap: 8px; }
+  .faq-item {
+    background: var(--card); border: 1.5px solid var(--line); border-radius: 14px;
+    overflow: hidden;
+  }
+  .faq-item summary {
+    list-style: none; cursor: pointer; padding: 13px 15px;
+    font-weight: 700; font-size: 14px; color: var(--text);
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after {
+    content: '+'; font-size: 18px; font-weight: 800; color: var(--green); flex-shrink: 0;
+  }
+  .faq-item[open] summary::after { content: '\2212'; }
+  .faq-item p {
+    margin: 0; padding: 10px 15px 14px; font-size: 13.5px; color: var(--muted);
+    border-top: 1px dashed var(--line);
+  }
+
+  /* Kartu Ajakan Afiliator di Beranda */
+  .afil-banner {
+    margin-top: 28px;
+    background: linear-gradient(135deg, #14532d 0%, #1b6b3b 100%);
+    color: #ffffff;
+    border-radius: 20px;
+    padding: 18px;
+    box-shadow: 0 10px 24px rgba(20, 83, 45, .16);
+  }
+  .afil-banner .pill {
+    display: inline-block; background: var(--lime); color: var(--green);
+    font-size: 11.5px; font-weight: 800; padding: 3px 10px; border-radius: 999px;
+    margin-bottom: 8px; letter-spacing: .03em;
+  }
+  .afil-banner h3 { margin: 0 0 6px; font-size: 17px; font-weight: 800; color: #fff; }
+  .afil-banner p { margin: 0 0 14px; font-size: 13.5px; color: #dcfce7; }
+  .afil-banner-aksi { display: flex; gap: 8px; flex-wrap: wrap; }
+  .afil-banner .btn-afil {
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--lime); color: var(--green); font: inherit; font-size: 14px; font-weight: 800;
+    border: 0; border-radius: 12px; padding: 10px 16px; cursor: pointer; text-decoration: none;
+    transition: background .15s, transform .1s;
+  }
+  .afil-banner .btn-afil:hover { background: var(--lime-dark); }
+  .afil-banner .btn-afil-sec {
+    display: inline-flex; align-items: center; justify-content: center;
+    background: rgba(255, 255, 255, .14); color: #fff; font: inherit; font-size: 13.5px; font-weight: 700;
+    border: 1px solid rgba(255, 255, 255, .3); border-radius: 12px; padding: 10px 14px; cursor: pointer; text-decoration: none;
+    transition: background .15s;
+  }
+  .afil-banner .btn-afil-sec:hover { background: rgba(255, 255, 255, .24); }
+
+  /* Kartu form & cek status */
+  .panel {
+    background: var(--card);
+    border-radius: 22px;
+    padding: 22px 20px 20px;
+    box-shadow: 0 10px 30px rgba(20, 83, 45, .08);
+    min-width: 0;
+  }
+  .kembali {
+    background: none; border: 0; padding: 0; margin: 0 0 14px;
+    color: var(--muted); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
+  }
+  .kembali:hover { color: var(--green); }
+  .panel h2 { margin: 0 0 4px; font-size: 21px; font-weight: 800; color: var(--green); }
+  .panel .sub { margin: 0 0 16px; color: var(--muted); font-size: 14px; }
+
+  /* Banner Draft Tersimpan */
+  .draft-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    background: #f5f9f2; border: 1.5px dashed #b7d4a8; border-radius: 12px;
+    padding: 8px 12px; margin-bottom: 14px; font-size: 12.5px; color: var(--green);
+  }
+  .draft-bar button {
+    background: none; border: 0; color: var(--error); font: inherit; font-size: 12.5px;
+    font-weight: 700; cursor: pointer; text-decoration: underline; padding: 0; white-space: nowrap;
+  }
+
+  /* Riwayat cek status */
+  .riwayat-item {
+    border: 1.5px solid var(--line); border-radius: 14px; padding: 12px;
+    margin-bottom: 8px; background: #fff;
+  }
+  .riwayat-top {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; flex-wrap: wrap;
+  }
+  .riwayat-id { font-size: 12.5px; font-weight: 800; color: var(--green); }
+  .riwayat-meta { font-size: 12.8px; color: var(--muted); word-break: break-word; }
+
+  /* Badge status */
+  .st-pill {
+    display: inline-block; font-size: 11.2px; font-weight: 800;
+    padding: 3px 9px; border-radius: 999px; white-space: nowrap;
+  }
+  .st-baru { background: #fef3c7; color: #92400e; }
+  .st-dihubungi { background: #dbeafe; color: #1e40af; }
+  .st-penawaran { background: #ede9fe; color: #5b21b6; }
+  .st-deal { background: #dcfce7; color: #166534; }
+  .st-batal { background: #eceeed; color: #5b6660; }
+
+  /* Indikator langkah */
+  .progres { margin-bottom: 18px; }
+  .progres-teks { font-size: 13px; font-weight: 700; color: var(--green); margin-bottom: 8px; }
+  .progres-bar { display: flex; gap: 6px; }
+  .progres-bar span { flex: 1; height: 6px; border-radius: 999px; background: var(--line); transition: background .25s; }
+  .progres-bar span.on { background: var(--lime); }
+
+  .field { margin-bottom: 14px; min-width: 0; }
+  .field label.lab { display: block; font-size: 13.5px; font-weight: 700; margin-bottom: 6px; }
+  .bantu { color: var(--muted); font-size: 12.3px; margin: -2px 0 6px; }
+  .field > .bantu:last-child { margin: 6px 0 0; }
+  .req { color: var(--error); }
+  .field input[type=text],
+  .field input[type=tel],
+  .field input[type=date],
+  .field select,
+  .field textarea {
+    width: 100%;
+    font: inherit; font-size: 16px; color: var(--text);
+    background: #fff;
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    padding: 11px 13px;
+    transition: border-color .15s, box-shadow .15s;
+    appearance: none; -webkit-appearance: none;
+  }
+  .field select {
+    padding-right: 38px;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%236b7a72' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><path d='m6 9 6 6 6-6'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+  }
+  .field textarea { min-height: 92px; resize: vertical; }
+  .field input:focus, .field select:focus, .field textarea:focus {
+    outline: none;
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px rgba(168, 230, 47, .4);
+  }
+  .field input::placeholder, .field textarea::placeholder { color: #a4afa8; }
+
+  .field.has-error input, .field.has-error select, .field.has-error textarea {
+    border-color: var(--error); background: var(--error-bg);
+  }
+  .err { color: var(--error); font-size: 12.5px; margin: 5px 0 0; }
+
+  .saran {
+    margin-top: 8px; padding: 10px 12px; border-radius: 12px;
+    background: var(--lime-soft); color: var(--green); font-size: 13.5px;
+  }
+  .saran a { color: var(--green); font-weight: 800; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { position: relative; }
+  .chip input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+  .chip span {
+    display: inline-block; padding: 8px 14px; border-radius: 999px;
+    border: 1.5px solid var(--line); background: #fff;
+    font-size: 14px; font-weight: 600; color: var(--muted);
+    transition: all .15s;
+  }
+  .chip input:checked + span { background: var(--lime); border-color: var(--green); color: var(--green); }
+  .chip input:focus-visible + span { box-shadow: 0 0 0 3px rgba(168, 230, 47, .5); }
+
+  /* Kolom jebakan anti-spam: tidak terlihat manusia */
+  .jebakan { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+
+  .privasi {
+    margin: 4px 0 10px;
+    font-size: 12.5px;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  .nav-langkah { display: flex; gap: 10px; margin-top: 6px; }
+  .btn {
+    display: flex; align-items: center; justify-content: center;
+    width: 100%; height: 52px;
+    border: 0; border-radius: 14px;
+    font: inherit; font-size: 16px; font-weight: 800;
+    cursor: pointer; text-decoration: none;
+    transition: background .15s, border-color .15s, transform .1s;
+    text-align: center;
+  }
+  .btn.primary { background: var(--lime); color: var(--green); }
+  .btn.primary:hover { background: var(--lime-dark); }
+  .btn.primary:active { transform: scale(.99); }
+  .btn.primary:disabled { opacity: .6; cursor: not-allowed; }
+  .btn.sekunder {
+    background: #fff; color: var(--green); border: 1.5px solid var(--line);
+    height: 46px; font-size: 15px; margin-top: 10px;
+  }
+  .btn.sekunder:hover { border-color: var(--green); background: var(--lime-soft); }
+  .btn.kecil { height: 40px; font-size: 13.3px; border-radius: 11px; padding: 0 12px; }
+  .btn.garis { width: auto; flex: 0 0 auto; padding: 0 20px; background: #fff; color: var(--green); border: 1.5px solid var(--line); }
+  .btn.garis:hover { border-color: var(--green); }
+  .btn.ghost { background: transparent; color: var(--muted); height: 44px; font-weight: 700; margin-top: 8px; }
+  .btn.ghost:hover { color: var(--green); }
+
+  .banner {
+    background: var(--error-bg); color: var(--error);
+    border: 1.5px solid #f3c2c2; border-radius: 12px;
+    padding: 10px 14px; font-size: 13.5px; margin-bottom: 14px;
+  }
+
+  /* Sukses */
+  .sukses { text-align: center; padding: 14px 4px 4px; }
+  .centang {
+    width: 78px; height: 78px; border-radius: 50%;
+    background: var(--lime); color: var(--green);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 16px;
+    box-shadow: 0 8px 22px rgba(168, 230, 47, .45);
+  }
+  .centang svg { width: 38px; height: 38px; stroke: currentColor; fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .sukses h2 { margin: 0 0 6px; font-size: 22px; font-weight: 800; color: var(--green); }
+  .idbox {
+    display: inline-block; background: var(--lime-soft); color: var(--green);
+    font-weight: 800; letter-spacing: .04em; padding: 6px 14px; border-radius: 999px; margin-bottom: 14px;
+  }
+  .estimasi { margin: 0 0 14px; color: var(--muted); font-size: 14.5px; }
+  .estimasi b { color: var(--green); }
+  .langkah-sukses { list-style: none; margin: 0 0 16px; padding: 0; text-align: left; display: grid; gap: 8px; }
+  .langkah-sukses li {
+    display: flex; gap: 10px; align-items: flex-start;
+    background: #f7faf4; border: 1.5px dashed var(--line); border-radius: 14px; padding: 10px 12px; font-size: 14px;
+  }
+  .langkah-sukses .no {
+    flex: 0 0 24px; height: 24px; border-radius: 50%; background: var(--lime); color: var(--green);
+    font-weight: 800; font-size: 12.5px; display: flex; align-items: center; justify-content: center;
+  }
+
+  .muat { text-align: center; color: var(--muted); padding: 40px 0; }
+  .foot {
+    text-align: center; color: var(--muted); font-size: 12.5px;
+    margin-top: 28px; padding-bottom: 8px;
+  }
+  .foot a {
+    color: var(--green); font-weight: 700; text-decoration: none;
+  }
+  .foot a:hover { text-decoration: underline; }
+
+  @media (max-width: 440px) {
+    .afil-strip { flex-direction: column; align-items: flex-start; }
+    .afil-strip-btn { width: 100%; text-align: center; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="hero-top" id="heroTop">
+      <div class="logo" id="logo">A</div>
+      <span class="brand" id="brand">AURUM</span>
+    </div>
+    <h1 id="heroTitle">Wujudkan aplikasi atau undangan digital kamu</h1>
+    <p class="lead" id="heroLead">Pilih yang kamu butuhkan, isi singkat, lalu kirim ke WhatsApp kami.</p>
+  </header>
+
+  <div id="viewMuat" class="muat">Memuat formulir...</div>
+
+  <div id="viewError" class="panel" hidden>
+    <p id="errorPesan" style="margin:0 0 14px">Formulir belum bisa dimuat. Periksa koneksi internet kamu lalu coba lagi.</p>
+    <button class="btn primary" id="btnUlang" type="button">Coba lagi</button>
+  </div>
+
+  <!-- HALAMAN PILIHAN UTAMA KLIEN -->
+  <div id="viewPilih" hidden>
+    <!-- Strip Info Afiliator di Atas (terlihat tanpa harus scroll ke bawah) -->
+    <div class="afil-strip" id="afilStripTop">
+      <span class="afil-strip-teks" id="afilStripTeks">Mau dapat penghasilan tambahan? Kamu juga bisa gabung jadi <b>afiliator AURUM</b>.</span>
+      <a class="afil-strip-btn" href="/afiliasi">Gabung &rarr;</a>
+    </div>
+
+    <section class="pilihan" id="pilihan"></section>
+
+    <div class="cek-status-bar">
+      <button type="button" class="btn-link-halus" id="btnBukaCekStatus">Sudah pernah kirim request? Cek status di sini</button>
+    </div>
+
+    <section class="blok" id="blokCara">
+      <h3>Cara kerjanya</h3>
+      <ol class="cara" id="daftarCara"></ol>
+    </section>
+
+    <section class="blok" id="blokTesti" hidden>
+      <h3>Kata mereka</h3>
+      <div class="testi-list" id="daftarTesti"></div>
+    </section>
+
+    <section class="blok" id="blokFaq">
+      <h3>Pertanyaan yang sering ditanyakan</h3>
+      <div class="faq-list" id="daftarFaq"></div>
+    </section>
+
+    <section class="afil-banner" id="blokAfilBanner">
+      <span class="pill">PROGRAM PARTNER &amp; AFILIASI</span>
+      <h3>Gabung jadi afiliator AURUM</h3>
+      <p id="afilBannerDesc">Dapatkan komisi dari setiap proyek deal maupun produk digital AURUM yang kamu rekomendasikan.</p>
+      <div class="afil-banner-aksi">
+        <a class="btn-afil" href="/afiliasi">Daftar afiliator &rarr;</a>
+        <a class="btn-afil-sec" href="/afiliasi?tab=cek">Cek komisi saya</a>
+      </div>
+    </section>
+  </div>
+
+  <!-- HALAMAN CEK STATUS REQUEST KLIEN -->
+  <section id="viewCekStatus" class="panel" hidden>
+    <button class="kembali" id="btnKembaliStatus" type="button">&larr; Kembali ke layanan</button>
+    <h2>Cek Status Permintaan</h2>
+    <p class="sub">Masukkan ID Request (contoh: WEB-0001) atau Nomor WhatsApp yang kamu gunakan saat mengisi form.</p>
+
+    <div id="statusBannerErr" class="banner" hidden></div>
+
+    <div class="field">
+      <label class="lab" for="fCariStatus">ID Request atau Nomor WhatsApp</label>
+      <input type="text" id="fCariStatus" placeholder="Contoh: WEB-0001 atau 081234567890">
+    </div>
+    <button class="btn primary" id="btnCariStatus" type="button">Cek status sekarang</button>
+
+    <div id="hasilStatusBox" style="margin-top:18px" hidden></div>
+  </section>
+
+  <!-- HALAMAN FORM REQUEST KLIEN -->
+  <section id="viewForm" class="panel" hidden>
+    <button class="kembali" id="btnKembali" type="button">&larr; Ganti pilihan</button>
+    <h2 id="formJudul"></h2>
+    <p class="sub" id="formSub"></p>
+
+    <div class="draft-bar" id="draftBar" hidden>
+      <span>Isian sebelumnya dipulihkan otomatis.</span>
+      <button type="button" id="btnResetDraft">Reset isian</button>
+    </div>
+
+    <div class="progres" id="progres" hidden>
+      <div class="progres-teks" id="progresTeks"></div>
+      <div class="progres-bar" id="progresBar"></div>
+    </div>
+
+    <div id="formBanner" class="banner" hidden></div>
+    <div id="formIsi"></div>
+
+    <p class="privasi" id="catatanPrivasi" hidden>Data kamu hanya dipakai untuk menghubungi terkait permintaan ini.</p>
+    <div class="nav-langkah">
+      <button class="btn garis" id="btnSebelum" type="button" hidden>Kembali</button>
+      <button class="btn primary" id="btnLanjut" type="button">Lanjut</button>
+    </div>
+  </section>
+
+  <!-- HALAMAN SUKSES REQUEST KLIEN -->
+  <section id="viewSukses" class="panel" hidden>
+    <div class="sukses">
+      <div class="centang">
+        <svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+      </div>
+      <h2>Permintaan tercatat</h2>
+      <div class="idbox" id="suksesId"></div>
+      <p class="estimasi" id="suksesEstimasi" hidden></p>
+      <ol class="langkah-sukses">
+        <li><span class="no">1</span><span>Tekan tombol di bawah untuk mengirim ringkasan ke WhatsApp AURUM. Pesannya sudah terisi otomatis.</span></li>
+        <li><span class="no">2</span><span>Kami balas dan membahas detail kebutuhanmu.</span></li>
+        <li><span class="no">3</span><span>Kamu menerima penawaran dan jadwal pengerjaan.</span></li>
+      </ol>
+      <a class="btn primary" id="btnWA" href="#" target="_blank" rel="noopener noreferrer">Kirim ke WhatsApp</a>
+      <button class="btn sekunder" id="btnSalinRingkasan" type="button" hidden>Salin ringkasan</button>
+      <button class="btn ghost" id="btnLagi" type="button">Buat permintaan lain</button>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <a href="https://katalog-produk-aurum.vercel.app/" target="_blank" rel="noopener noreferrer">Dibuat oleh AURUM PROJECT</a>
+  </footer>
+</div>
+
+<script>
+(function () {
+  if ('scrollRestoration' in history) {
+    history.scrollRestoration = 'manual';
+  }
+
+  var PARAMS = new URLSearchParams(window.location.search || '');
+  var REF = String(PARAMS.get('ref') || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 60);
+  var LEGACY_PAGE = String(PARAMS.get('page') || '').toLowerCase().trim();
+
+  // Kompatibilitas link lama ?page=afiliasi (tanpa menyediakan parameter ?admin=).
+  if (LEGACY_PAGE === 'afiliasi') {
+    window.location.replace('/afiliasi');
+    return;
+  }
+
+  var API_URL = (window.AURUM_CONFIG && typeof window.AURUM_CONFIG.API_URL === 'string')
+    ? window.AURUM_CONFIG.API_URL.trim()
+    : '';
+  var CFG_CACHE_KEY = 'aurum_cfg_cache_v7';
+  var CFG_CACHE_TTL = 600000; // 10 menit
+  var VIEW_AKTIF = 'viewMuat';
+
+  var config = null;
+  var kunciAktif = null;
+  var daftarField = [];
+  var petaField = {};
+  var langkahDef = [];
+  var langkahBox = [];
+  var idxLangkah = 0;
+  var jebakanInput = null;
+  var waktuBuka = 0;
+  var klikTercatat = false;
+  var funnelBukaTercatat = false;
+  var ringkasanTerakhir = '';
+
+  function acak() {
+    return Math.random().toString(36).slice(2, 12) + Date.now().toString(36);
+  }
+
+  var ID_VISITOR = (function () {
+    try {
+      var v = localStorage.getItem('aurum_vid');
+      if (v) return v;
+      v = acak();
+      localStorage.setItem('aurum_vid', v);
+      return v;
+    } catch (e) {
+      return acak();
+    }
+  })();
+
+  function apiSiap() {
+    return /^https:\/\/\S+$/i.test(API_URL) && API_URL.indexOf('TEMPEL_URL') === -1;
+  }
+
+  function apiGet(action, params, cbOk, cbErr) {
+    if (!apiSiap()) {
+      if (cbErr) cbErr(new Error('API_BELUM_DIATUR'));
+      return;
+    }
+    var qs = new URLSearchParams();
+    qs.set('action', action);
+    if (params) {
+      Object.keys(params).forEach(function (k) {
+        if (params[k] !== undefined && params[k] !== null && params[k] !== '') {
+          qs.set(k, String(params[k]));
+        }
+      });
+    }
+    var sep = API_URL.indexOf('?') === -1 ? '?' : '&';
+    var url = API_URL + sep + qs.toString();
+
+    var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 25000) : null;
+
+    fetch(url, {
+      method: 'GET',
+      redirect: 'follow',
+      signal: ctrl ? ctrl.signal : undefined
+    })
+      .then(function (resp) {
+        if (!resp.ok) throw new Error('HTTP ' + resp.status);
+        return resp.json();
+      })
+      .then(function (json) {
+        if (timer) clearTimeout(timer);
+        if (cbOk) cbOk(json);
+      })
+      .catch(function (err) {
+        if (timer) clearTimeout(timer);
+        if (cbErr) cbErr(err);
+      });
+  }
+
+  function apiPost(action, payload, cbOk, cbErr) {
+    if (!apiSiap()) {
+      if (cbErr) cbErr(new Error('API_BELUM_DIATUR'));
+      return;
+    }
+    var body = { action: action };
+    if (payload) {
+      Object.keys(payload).forEach(function (k) {
+        body[k] = payload[k];
+      });
+    }
+
+    var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 25000) : null;
+
+    fetch(API_URL, {
+      method: 'POST',
+      redirect: 'follow',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(body),
+      signal: ctrl ? ctrl.signal : undefined
+    })
+      .then(function (resp) {
+        if (!resp.ok) throw new Error('HTTP ' + resp.status);
+        return resp.json();
+      })
+      .then(function (json) {
+        if (timer) clearTimeout(timer);
+        if (cbOk) cbOk(json);
+      })
+      .catch(function (err) {
+        if (timer) clearTimeout(timer);
+        if (cbErr) cbErr(err);
+      });
+  }
+
+  function laporFunnel(layanan, tahap) {
+    apiPost('catatFunnel', { layanan: layanan, tahap: tahap, idVisitor: ID_VISITOR }, null, function () {});
+  }
+
+  /* ---------- Pemicu Rahasia Halaman Admin (5x tap logo dalam ~2,5 detik) ---------- */
+
+  function bukaHalamanAdmin() {
+    window.location.href = '/admin';
+  }
+
+  (function pasangPemicuAdmin() {
+    var hitungTap = 0;
+    var timerTap = null;
+    var heroTop = document.getElementById('heroTop');
+    if (heroTop) {
+      heroTop.addEventListener('click', function () {
+        hitungTap++;
+        clearTimeout(timerTap);
+        if (hitungTap >= 5) {
+          hitungTap = 0;
+          bukaHalamanAdmin();
+          return;
+        }
+        timerTap = setTimeout(function () { hitungTap = 0; }, 2500);
+      });
+    }
+    document.addEventListener('keydown', function (e) {
+      if ((e.altKey && (e.key === 'a' || e.key === 'A')) ||
+          (e.ctrlKey && e.shiftKey && (e.key === 'A' || e.key === 'a'))) {
+        e.preventDefault();
+        bukaHalamanAdmin();
+      }
+    });
+  })();
+
+  function buatSvgIkon(jenis) {
+    var ns = 'http://www.w3.org/2000/svg';
+    var svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    if (jenis === 'webapp') {
+      var rect = document.createElementNS(ns, 'rect');
+      rect.setAttribute('x', '3');
+      rect.setAttribute('y', '3');
+      rect.setAttribute('width', '18');
+      rect.setAttribute('height', '18');
+      rect.setAttribute('rx', '3');
+      var p1 = document.createElementNS(ns, 'path');
+      p1.setAttribute('d', 'M3 9h18');
+      var p2 = document.createElementNS(ns, 'path');
+      p2.setAttribute('d', 'M9 21V9');
+      svg.appendChild(rect);
+      svg.appendChild(p1);
+      svg.appendChild(p2);
+    } else if (jenis === 'undangan') {
+      var r2 = document.createElementNS(ns, 'rect');
+      r2.setAttribute('x', '3');
+      r2.setAttribute('y', '5');
+      r2.setAttribute('width', '18');
+      r2.setAttribute('height', '14');
+      r2.setAttribute('rx', '2');
+      var p3 = document.createElementNS(ns, 'path');
+      p3.setAttribute('d', 'm3 7 9 6 9-6');
+      svg.appendChild(r2);
+      svg.appendChild(p3);
+    } else {
+      var p4 = document.createElementNS(ns, 'path');
+      p4.setAttribute('d', 'M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-5A8.5 8.5 0 1 1 21 11.5z');
+      svg.appendChild(p4);
+    }
+    return svg;
+  }
+
+  var KARTU = [
+    { k: 'webapp', judul: 'Custom Web App', desc: 'Kasir, stok, keuangan, atau aplikasi bisnis sesuai kebutuhanmu.' },
+    { k: 'undangan', judul: 'Custom Undangan Digital', desc: 'Undangan pernikahan, ulang tahun, dan acara lain dengan desain khusus.' },
+    { k: 'konsultasi', judul: 'Belum yakin? Konsultasi dulu', desc: 'Ceritakan kebutuhanmu secara singkat, kami bantu arahkan.' }
+  ];
+
+  var CARA = [
+    { jd: 'Isi form singkat', ds: 'Pilih layanan dan ceritakan kebutuhanmu.' },
+    { jd: 'Kirim ke WhatsApp', ds: 'Ringkasan permintaanmu terkirim otomatis ke kami.' },
+    { jd: 'Diskusi dan penawaran', ds: 'Kami bahas detail, estimasi waktu, dan harga bersama.' },
+    { jd: 'Pengerjaan dan serah terima', ds: 'Hasil dikerjakan, dicek bersama, lalu diserahkan.' }
+  ];
+
+  var FAQ = [
+    { q: 'Berapa lama proses pengerjaannya?', a: 'Undangan digital umumnya selesai dalam 1\u20133 hari kerja setelah materi lengkap. Untuk Custom Web App berkisar 1\u20133 minggu tergantung tingkat kerumitan fitur.' },
+    { q: 'Apakah bisa revisi desain atau fitur?', a: 'Bisa. Selama masa pengerjaan kami berikan sesi pratinjau bersama agar tampilan dan alur kerjanya benar-benar sesuai kebutuhanmu sebelum serah terima.' },
+    { q: 'Bagaimana sistem pembayarannya?', a: 'Pembayaran dilakukan bertahap: DP di awal setelah penawaran disepakati, dan pelunasan setelah hasil selesai dicek dan siap digunakan.' },
+    { q: 'Bagaimana jika saya belum tahu detail teknisnya?', a: 'Pilih opsi "Belum yakin? Konsultasi dulu". Ceritakan saja kendala bisnis atau rencana acaramu dengan bahasa sehari-hari, kami bantu rekomendasikan solusinya.' }
+  ];
+
+  var BANTU_WA_WAJIB = 'Wajib diisi. Supaya kami bisa menghubungi kamu untuk konfirmasi dan penawaran.';
+  var BANTU_WA_OPSIONAL = 'Opsional. Supaya kami bisa menghubungi kamu kalau chat WhatsApp belum sempat terkirim.';
+  var BANTU_REF = 'Opsional. Tempel link desain yang kamu suka (Pinterest, Instagram, dan sebagainya).';
+
+  var FORMS = {
+    webapp: {
+      judul: 'Custom Web App',
+      sub: 'Ceritakan aplikasi yang kamu butuhkan.',
+      fungsi: 'kirimWebApp',
+      langkah: [
+        { judul: 'Tentang kamu', k: ['nama', 'whatsapp', 'namaBisnis'] },
+        { judul: 'Kebutuhan', k: ['jenisAplikasi', 'masalah', 'fiturWajib', 'referensi'] },
+        { judul: 'Detail proyek', k: ['pengguna', 'targetSelesai', 'budget', 'afiliator'] }
+      ],
+      fields: [
+        { k: 'nama', label: 'Nama kamu', tipe: 'text', wajib: true, ph: 'Masukkan nama kamu' },
+        { k: 'whatsapp', label: 'Nomor WhatsApp kamu', tipe: 'tel', wajib: true, ph: 'Contoh: 081234567890', bantu: BANTU_WA_WAJIB },
+        { k: 'namaBisnis', label: 'Nama bisnis / brand', tipe: 'text', wajib: true, ph: 'Contoh: Laundry Bersih Jaya' },
+        { k: 'jenisAplikasi', label: 'Aplikasi yang dibutuhkan', tipe: 'select', opsi: 'jenis_aplikasi', wajib: true },
+        { k: 'masalah', label: 'Masalah yang ingin diselesaikan', tipe: 'textarea', wajib: true, ph: 'Ceritakan singkat kendala yang kamu alami sekarang' },
+        { k: 'fiturWajib', label: 'Fitur utama yang wajib ada', tipe: 'textarea', ph: 'Contoh: cetak struk, laporan harian, login karyawan' },
+        { k: 'referensi', label: 'Link referensi desain', tipe: 'text', cek: 'url', ph: 'https://...', bantu: BANTU_REF },
+        { k: 'pengguna', label: 'Siapa yang akan memakai aplikasinya', tipe: 'select', opsi: 'pengguna' },
+        { k: 'targetSelesai', label: 'Target selesai', tipe: 'select', opsi: 'target_selesai' },
+        { k: 'budget', label: 'Kisaran budget', tipe: 'select', opsi: 'budget' },
+        { k: 'afiliator', label: 'Dapat info dari siapa', tipe: 'afiliator' }
+      ]
+    },
+    undangan: {
+      judul: 'Custom Undangan Digital',
+      sub: 'Isi detail acara kamu, desainnya kami yang urus.',
+      fungsi: 'kirimUndangan',
+      langkah: [
+        { judul: 'Tentang kamu', k: ['nama', 'whatsapp'] },
+        { judul: 'Detail acara', k: ['jenisAcara', 'namaAcara', 'tanggalAcara', 'lokasi'] },
+        { judul: 'Desain', k: ['gaya', 'fitur', 'referensi', 'targetSelesai', 'afiliator'] }
+      ],
+      fields: [
+        { k: 'nama', label: 'Nama kamu', tipe: 'text', wajib: true, ph: 'Masukkan nama kamu' },
+        { k: 'whatsapp', label: 'Nomor WhatsApp kamu', tipe: 'tel', wajib: true, ph: 'Contoh: 081234567890', bantu: BANTU_WA_WAJIB },
+        { k: 'jenisAcara', label: 'Jenis acara', tipe: 'select', opsi: 'jenis_acara', wajib: true },
+        { k: 'namaAcara', label: 'Nama mempelai / yang berulang tahun', tipe: 'text', wajib: true, ph: 'Contoh: Rina & Dimas' },
+        { k: 'tanggalAcara', label: 'Tanggal acara', tipe: 'date', wajib: true },
+        { k: 'lokasi', label: 'Lokasi acara', tipe: 'text', ph: 'Nama tempat dan kota' },
+        { k: 'gaya', label: 'Gaya yang diinginkan', tipe: 'select', opsi: 'gaya_undangan' },
+        { k: 'fitur', label: 'Fitur yang diinginkan', tipe: 'checks', opsi: 'fitur_undangan' },
+        { k: 'referensi', label: 'Link referensi desain', tipe: 'text', cek: 'url', ph: 'https://...', bantu: BANTU_REF },
+        { k: 'targetSelesai', label: 'Target selesai', tipe: 'select', opsi: 'target_selesai' },
+        { k: 'afiliator', label: 'Dapat info dari siapa', tipe: 'afiliator' }
+      ]
+    },
+    konsultasi: {
+      judul: 'Konsultasi dulu',
+      sub: 'Belum tahu butuh yang mana? Ceritakan saja, kami bantu arahkan.',
+      fungsi: 'kirimKonsultasi',
+      langkah: [
+        { judul: 'Kebutuhan', k: ['nama', 'whatsapp', 'kebutuhan', 'afiliator'] }
+      ],
+      fields: [
+        { k: 'nama', label: 'Nama kamu', tipe: 'text', wajib: true, ph: 'Masukkan nama kamu' },
+        { k: 'whatsapp', label: 'Nomor WhatsApp kamu', tipe: 'tel', ph: 'Contoh: 081234567890', bantu: BANTU_WA_OPSIONAL },
+        { k: 'kebutuhan', label: 'Apa yang kamu butuhkan?', tipe: 'textarea', wajib: true, ph: 'Ceritakan singkat bisnis atau acara kamu dan apa yang ingin dibantu' },
+        { k: 'afiliator', label: 'Dapat info dari siapa', tipe: 'afiliator' }
+      ]
+    }
+  };
+
+  function $(id) { return document.getElementById(id); }
+
+  function el(tag, cls, teks) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (teks !== undefined) e.textContent = teks;
+    return e;
+  }
+
+  function rupiah(n) {
+    return 'Rp ' + Math.round(Number(n) || 0).toLocaleString('id-ID');
+  }
+
+  function animasi(e) {
+    e.classList.remove('masuk');
+    void e.offsetWidth;
+    e.classList.add('masuk');
+  }
+
+  function tampil(nama) {
+    VIEW_AKTIF = nama;
+    ['viewMuat', 'viewError', 'viewPilih', 'viewCekStatus', 'viewForm', 'viewSukses'].forEach(function (id) {
+      $(id).hidden = (id !== nama);
+    });
+    animasi($(nama));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function amanHttps(url) {
+    return /^https:\/\/\S+$/i.test(String(url || '').trim());
+  }
+
+  function normalisasiLogo(url) {
+    url = String(url || '').trim();
+    if (!url) return '';
+    var m1 = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/i);
+    if (m1) return 'https://lh3.googleusercontent.com/d/' + m1[1];
+    var m2 = url.match(/drive\.google\.com\/(?:open|uc)\?.*?id=([a-zA-Z0-9_-]+)/i);
+    if (m2) return 'https://lh3.googleusercontent.com/d/' + m2[1];
+    return url;
+  }
+
+  /* ---------- Cache Konfigurasi Lokal (Tampilan Instan) ---------- */
+
+  function bacaCacheCfg() {
+    try {
+      var raw = localStorage.getItem(CFG_CACHE_KEY);
+      if (!raw) return null;
+      var parsed = JSON.parse(raw);
+      if (!parsed || !parsed.ts || !parsed.data || !parsed.data.ok) return null;
+      if ((Date.now() - parsed.ts) > CFG_CACHE_TTL) return null;
+      return parsed.data;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function simpanCacheCfg(cfg) {
+    try {
+      var salinCfg = {};
+      Object.keys(cfg).forEach(function (k) { salinCfg[k] = cfg[k]; });
+      // Jangan pernah menyimpan afiliatorTerpilih dari ?ref= ke cache umum.
+      salinCfg.afiliatorTerpilih = '';
+      localStorage.setItem(CFG_CACHE_KEY, JSON.stringify({ ts: Date.now(), data: salinCfg }));
+    } catch (e) { /* abaikan */ }
+  }
+
+  /* ---------- Auto-Save Draft Form ---------- */
+
+  function simpanDraft() {
+    if (!kunciAktif || !daftarField.length) return;
+    try {
+      var obj = {};
+      daftarField.forEach(function (ff) {
+        if (ff.f.k === 'afiliator' && config && config.afiliatorTerpilih) return;
+        obj[ff.f.k] = ff.baca();
+      });
+      localStorage.setItem('aurum_draft_' + kunciAktif, JSON.stringify(obj));
+    } catch (e) { /* abaikan */ }
+  }
+
+  function muatDraft(kunci) {
+    try {
+      var raw = localStorage.getItem('aurum_draft_' + kunci);
+      return raw ? JSON.parse(raw) : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function hapusDraft(kunci) {
+    try {
+      localStorage.removeItem('aurum_draft_' + kunci);
+    } catch (e) { /* abaikan */ }
+  }
+
+  /* ---------- Muat Konfigurasi dari REST API GAS ---------- */
+
+  function pasangLogo(cfg) {
+    var logo = $('logo');
+    var huruf = String(cfg.brand || 'A').trim().charAt(0).toUpperCase() || 'A';
+    var urlLogo = normalisasiLogo(cfg.linkLogo);
+    logo.textContent = '';
+    if (amanHttps(urlLogo)) {
+      var img = document.createElement('img');
+      img.alt = cfg.brand || 'Logo';
+      img.referrerPolicy = 'no-referrer';
+      img.onerror = function () { logo.textContent = huruf; };
+      img.src = urlLogo;
+      logo.appendChild(img);
+    } else {
+      logo.textContent = huruf;
+    }
+  }
+
+  function terapkanConfig(cfg, bolehRenderPilih) {
+    config = cfg;
+    $('brand').textContent = (cfg.brand || 'AURUM').toUpperCase();
+    document.title = 'Form Request \u2014 ' + (cfg.brand || 'AURUM Project');
+    pasangLogo(cfg);
+    if (bolehRenderPilih) {
+      renderPilih();
+    }
+    // Jika ?ref= baru terverifikasi saat form sudah keburu dibuka dari cache, terapkan langsung.
+    if (cfg.afiliatorTerpilih && VIEW_AKTIF === 'viewForm' && petaField.afiliator) {
+      var sel = petaField.afiliator.input;
+      if (sel) {
+        var adaOpsi = false;
+        for (var i = 0; i < sel.options.length; i++) {
+          if (sel.options[i].value === cfg.afiliatorTerpilih) { adaOpsi = true; break; }
+        }
+        if (!adaOpsi) {
+          var oBaru = el('option', '', cfg.afiliatorTerpilih);
+          oBaru.value = cfg.afiliatorTerpilih;
+          sel.insertBefore(oBaru, sel.firstChild);
+        }
+        sel.value = cfg.afiliatorTerpilih;
+        petaField.afiliator.box.hidden = true;
+      }
+    }
+  }
+
+  function tampilErrorMuat(pesan) {
+    $('errorPesan').textContent = pesan || 'Formulir belum bisa dimuat. Periksa koneksi internet kamu lalu coba lagi.';
+    tampil('viewError');
+  }
+
+  function muat() {
+    if (!apiSiap()) {
+      tampilErrorMuat('URL backend belum dikonfigurasi di file config.js. Hubungi admin untuk melengkapi API_URL.');
+      return;
+    }
+
+    var cached = bacaCacheCfg();
+    var tampilDariCache = false;
+    if (cached && !REF) {
+      terapkanConfig(cached, true);
+      tampil('viewPilih');
+      tampilDariCache = true;
+      if (!funnelBukaTercatat) {
+        funnelBukaTercatat = true;
+        laporFunnel('umum', 'buka');
+      }
+    } else {
+      tampil('viewMuat');
+    }
+
+    apiGet('getFormConfig', { ref: REF }, function (cfg) {
+      if (!cfg || !cfg.ok) {
+        if (!tampilDariCache) {
+          tampilErrorMuat((cfg && cfg.pesan) || 'Gagal memuat konfigurasi formulir.');
+        }
+        return;
+      }
+      simpanCacheCfg(cfg);
+      terapkanConfig(cfg, !tampilDariCache || VIEW_AKTIF === 'viewPilih');
+      if (!tampilDariCache) {
+        tampil('viewPilih');
+      }
+      if (!funnelBukaTercatat) {
+        funnelBukaTercatat = true;
+        laporFunnel('umum', 'buka');
+      }
+      if (REF && !klikTercatat) {
+        klikTercatat = true;
+        apiPost('catatKlik', { ref: REF, idVisitor: ID_VISITOR }, null, function () {});
+      }
+    }, function () {
+      if (!tampilDariCache) {
+        tampilErrorMuat('Formulir belum bisa dimuat. Periksa koneksi internet kamu lalu coba lagi.');
+      }
+    });
+  }
+
+  /* ---------- Halaman Pilihan Utama Klien ---------- */
+
+  function renderPilih() {
+    var kWeb = String(config.komisiWebapp !== undefined && config.komisiWebapp !== '' ? config.komisiWebapp : '');
+    var kUnd = String(config.komisiUndangan !== undefined && config.komisiUndangan !== '' ? config.komisiUndangan : '');
+    var kLynk = String(config.komisiLynk !== undefined && config.komisiLynk !== '' ? config.komisiLynk : '');
+
+    // Strip info afiliator di bagian atas (terlihat tanpa scroll, dinamis dari server)
+    var stripTeks = $('afilStripTeks');
+    stripTeks.textContent = '';
+    stripTeks.appendChild(document.createTextNode('Mau dapat komisi? Kamu juga bisa jadi '));
+    stripTeks.appendChild(el('b', '', 'afiliator AURUM'));
+    if (kWeb && kUnd && kLynk) {
+      stripTeks.appendChild(document.createTextNode(' (Web ' + kWeb + '% \u00B7 Undangan ' + kUnd + '% \u00B7 Lynk.id ' + kLynk + '%).'));
+    } else {
+      stripTeks.appendChild(document.createTextNode('.'));
+    }
+
+    var kotak = $('pilihan');
+    kotak.textContent = '';
+    KARTU.forEach(function (c) {
+      var wrap = el('div', 'kartu-wrap');
+      var b = el('button', 'kartu');
+      b.type = 'button';
+      var ikon = el('span', 'ikon');
+      ikon.appendChild(buatSvgIkon(c.k));
+      var teks = el('span', 'kartu-isi');
+      var judulBaris = el('div', 'judul');
+      judulBaris.appendChild(document.createTextNode(c.judul));
+      if (c.k === 'webapp' && Number(config.hargaMulai) > 0) {
+        judulBaris.appendChild(el('span', 'badge-harga', 'Mulai ' + rupiah(config.hargaMulai)));
+      }
+      teks.appendChild(judulBaris);
+      teks.appendChild(el('div', 'desc', c.desc));
+      b.appendChild(ikon);
+      b.appendChild(teks);
+      b.appendChild(el('span', 'panah', '\u203A'));
+      b.addEventListener('click', function () { bukaForm(c.k); });
+      wrap.appendChild(b);
+
+      var linkContoh = c.k === 'webapp' ? config.linkContohWebapp : (c.k === 'undangan' ? config.linkContohUndangan : '');
+      if (amanHttps(linkContoh)) {
+        var a = el('a', 'contoh', 'Lihat contoh hasilnya \u2197');
+        a.href = linkContoh;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        wrap.appendChild(a);
+      }
+      kotak.appendChild(wrap);
+    });
+
+    // Cara kerja
+    var ol = $('daftarCara');
+    ol.textContent = '';
+    CARA.forEach(function (c, i) {
+      var li = el('li');
+      li.appendChild(el('span', 'no', String(i + 1)));
+      var t = el('div');
+      t.appendChild(el('div', 'jd', c.jd));
+      t.appendChild(el('div', 'ds', c.ds));
+      li.appendChild(t);
+      ol.appendChild(li);
+    });
+
+    // Testimoni
+    var daftar = config.testimoni || [];
+    $('blokTesti').hidden = daftar.length === 0;
+    var tl = $('daftarTesti');
+    tl.textContent = '';
+    daftar.forEach(function (t) {
+      var k = el('div', 'testi');
+      k.appendChild(el('p', 'kutip', '\u201C' + t.isi + '\u201D'));
+      k.appendChild(el('div', 'nama', t.nama));
+      if (t.peran) k.appendChild(el('div', 'peran', t.peran));
+      tl.appendChild(k);
+    });
+
+    // FAQ
+    var faqKotak = $('daftarFaq');
+    faqKotak.textContent = '';
+    FAQ.forEach(function (item) {
+      var det = el('details', 'faq-item');
+      det.appendChild(el('summary', '', item.q));
+      det.appendChild(el('p', '', item.a));
+      faqKotak.appendChild(det);
+    });
+
+    // Banner Afiliasi dinamis di bagian bawah
+    if (kWeb && kUnd && kLynk) {
+      $('afilBannerDesc').textContent =
+        'Dapatkan komisi ' + kWeb + '% untuk proyek Web App, ' + kUnd + '% untuk Undangan Digital, dan ' + kLynk + '% untuk produk digital di Lynk.id AURUM.';
+    } else {
+      $('afilBannerDesc').textContent =
+        'Dapatkan komisi dari setiap proyek deal maupun produk digital AURUM yang kamu rekomendasikan.';
+    }
+  }
+
+  /* ---------- Fitur Cek Status Request Klien ---------- */
+
+  function kelasBadgeStatus(st) {
+    var s = String(st || '').toLowerCase();
+    if (s === 'dihubungi') return 'st-dihubungi';
+    if (s.indexOf('penawaran') !== -1) return 'st-penawaran';
+    if (s === 'deal' || s === 'disetujui') return 'st-deal';
+    if (s === 'batal') return 'st-batal';
+    return 'st-baru';
+  }
+
+  function ketStatusKlien(st) {
+    var s = String(st || '').toLowerCase();
+    if (s === 'dihubungi') return 'Tim kami sudah menghubungi / meninjau detail permintaanmu.';
+    if (s.indexOf('penawaran') !== -1) return 'Penawaran harga dan estimasi pengerjaan sudah dikirim.';
+    if (s === 'deal') return 'Proyek telah disepakati dan masuk tahap pengerjaan.';
+    if (s === 'batal') return 'Permintaan dibatalkan.';
+    return 'Permintaan sudah masuk antrean dan menunggu respons admin.';
+  }
+
+  function bukaCekStatus() {
+    $('statusBannerErr').hidden = true;
+    $('hasilStatusBox').hidden = true;
+    $('hasilStatusBox').textContent = '';
+    $('fCariStatus').value = '';
+    $('btnCariStatus').disabled = false;
+    $('btnCariStatus').textContent = 'Cek status sekarang';
+    tampil('viewCekStatus');
+  }
+
+  function jalankanCekStatus() {
+    $('statusBannerErr').hidden = true;
+    var q = $('fCariStatus').value.trim();
+    if (!q) {
+      $('statusBannerErr').textContent = 'Masukkan ID Request (contoh: WEB-0001) atau Nomor WhatsApp kamu.';
+      $('statusBannerErr').hidden = false;
+      return;
+    }
+
+    var tombol = $('btnCariStatus');
+    tombol.disabled = true;
+    tombol.textContent = 'Mencari...';
+
+    function pulih() {
+      tombol.disabled = false;
+      tombol.textContent = 'Cek status sekarang';
+    }
+
+    apiPost('cekStatusPermintaan', { kataKunci: q, idVisitor: ID_VISITOR }, function (res) {
+      pulih();
+      if (!res || !res.ok) {
+        $('hasilStatusBox').hidden = true;
+        $('statusBannerErr').textContent = (res && res.pesan) || 'Data tidak ditemukan.';
+        $('statusBannerErr').hidden = false;
+        return;
+      }
+      var box = $('hasilStatusBox');
+      box.textContent = '';
+      (res.daftar || []).forEach(function (item) {
+        var card = el('div', 'riwayat-item');
+        var top = el('div', 'riwayat-top');
+        top.appendChild(el('span', 'riwayat-id', item.id + ' \u00B7 ' + item.layanan));
+        top.appendChild(el('span', 'st-pill ' + kelasBadgeStatus(item.status), item.status));
+        card.appendChild(top);
+
+        card.appendChild(el('div', 'riwayat-meta', 'Pemohon: ' + item.nama + ' \u00B7 Dikirim: ' + item.waktu));
+        var ket = el('p', 'bantu', ketStatusKlien(item.status));
+        ket.style.margin = '8px 0 0';
+        card.appendChild(ket);
+
+        if (/^https:\/\/wa\.me\//i.test(item.waAdminUrl || '')) {
+          var aWa = el('a', 'btn sekunder kecil', 'Tanya progres via WhatsApp');
+          aWa.href = item.waAdminUrl;
+          aWa.target = '_blank';
+          aWa.rel = 'noopener noreferrer';
+          card.appendChild(aWa);
+        }
+        box.appendChild(card);
+      });
+      box.hidden = false;
+    }, function () {
+      pulih();
+      $('statusBannerErr').textContent = 'Gagal terhubung ke server. Coba lagi.';
+      $('statusBannerErr').hidden = false;
+    });
+  }
+
+  /* ---------- Form Request Klien ---------- */
+
+  function hariIni() {
+    var d = new Date();
+    var m = ('0' + (d.getMonth() + 1)).slice(-2);
+    var t = ('0' + d.getDate()).slice(-2);
+    return d.getFullYear() + '-' + m + '-' + t;
+  }
+
+  function buatField(f, nilaiDraft) {
+    var box = el('div', 'field');
+    var id = 'f_' + f.k;
+    var lab = el('label', 'lab', f.label);
+    lab.htmlFor = id;
+    if (f.wajib) lab.appendChild(el('span', 'req', ' *'));
+    box.appendChild(lab);
+    if (f.bantu) box.appendChild(el('p', 'bantu', f.bantu));
+
+    var input, baca, tulis;
+    var opsiMap = (config && config.opsi) || {};
+
+    if (f.tipe === 'textarea') {
+      input = el('textarea');
+      input.rows = 3;
+      input.placeholder = f.ph || '';
+      if (nilaiDraft) input.value = String(nilaiDraft);
+      baca = function () { return input.value; };
+      tulis = function (v) { input.value = v || ''; };
+    } else if (f.tipe === 'select') {
+      input = el('select');
+      var daftar = opsiMap[f.opsi] || [];
+      var p = el('option', '', 'Pilih salah satu');
+      p.value = '';
+      input.appendChild(p);
+      daftar.forEach(function (nama) {
+        var o = el('option', '', nama);
+        o.value = nama;
+        input.appendChild(o);
+      });
+      if (nilaiDraft && daftar.indexOf(nilaiDraft) !== -1) input.value = nilaiDraft;
+      baca = function () { return input.value; };
+      tulis = function (v) { input.value = v || ''; };
+    } else if (f.tipe === 'afiliator') {
+      input = el('select');
+      var daftarAfil = [];
+      ((config && config.afiliator) || []).forEach(function (nama) {
+        var bersihNama = String(nama || '').trim();
+        if (bersihNama && bersihNama.toLowerCase() !== 'lainnya' && daftarAfil.indexOf(bersihNama) === -1) {
+          daftarAfil.push(bersihNama);
+        }
+      });
+      if (config && config.afiliatorTerpilih && daftarAfil.indexOf(config.afiliatorTerpilih) === -1 && config.afiliatorTerpilih.toLowerCase() !== 'lainnya') {
+        daftarAfil.unshift(config.afiliatorTerpilih);
+      }
+      daftarAfil.push('Lainnya');
+
+      daftarAfil.forEach(function (nama) {
+        var o = el('option', '', nama);
+        o.value = nama;
+        input.appendChild(o);
+      });
+      if (config && config.afiliatorTerpilih) {
+        input.value = config.afiliatorTerpilih;
+        box.hidden = true;
+      } else if (nilaiDraft && daftarAfil.indexOf(nilaiDraft) !== -1) {
+        input.value = nilaiDraft;
+      } else {
+        input.value = 'Lainnya';
+      }
+      baca = function () { return input.value || 'Lainnya'; };
+      tulis = function (v) { if (!(config && config.afiliatorTerpilih)) input.value = v || 'Lainnya'; };
+    } else if (f.tipe === 'checks') {
+      input = el('div', 'chips');
+      var kotakCek = [];
+      var draftArr = Array.isArray(nilaiDraft) ? nilaiDraft : [];
+      (opsiMap[f.opsi] || []).forEach(function (nama) {
+        var lbl = el('label', 'chip');
+        var cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.value = nama;
+        if (draftArr.indexOf(nama) !== -1) cb.checked = true;
+        lbl.appendChild(cb);
+        lbl.appendChild(el('span', '', nama));
+        input.appendChild(lbl);
+        kotakCek.push(cb);
+      });
+      baca = function () {
+        return kotakCek.filter(function (c) { return c.checked; }).map(function (c) { return c.value; });
+      };
+      tulis = function (arr) {
+        var list = Array.isArray(arr) ? arr : [];
+        kotakCek.forEach(function (c) { c.checked = list.indexOf(c.value) !== -1; });
+      };
+    } else {
+      input = el('input');
+      input.type = f.tipe || 'text';
+      input.placeholder = f.ph || '';
+      if (f.tipe === 'tel') input.setAttribute('inputmode', 'tel');
+      if (f.cek === 'url') input.setAttribute('inputmode', 'url');
+      if (f.tipe === 'date') input.min = hariIni();
+      if (nilaiDraft) input.value = String(nilaiDraft);
+      baca = function () { return input.value; };
+      tulis = function (v) { input.value = v || ''; };
+    }
+
+    input.id = id;
+    box.appendChild(input);
+
+    var err = el('p', 'err');
+    err.hidden = true;
+    box.appendChild(err);
+
+    if (f.k === 'budget') {
+      if (Number(config.hargaMulai) > 0) {
+        box.appendChild(el('p', 'bantu', 'Proyek custom mulai dari ' + rupiah(config.hargaMulai) + '. Harga akhir menyesuaikan kompleksitas.'));
+      }
+      var terendah = (opsiMap.budget || [])[0];
+      if (terendah && amanHttps(config.linkProduk)) {
+        var saran = el('div', 'saran');
+        saran.hidden = !(nilaiDraft && nilaiDraft === terendah);
+        saran.appendChild(document.createTextNode('Mau opsi yang lebih terjangkau? Coba produk siap pakai kami yang bisa langsung dipakai. '));
+        var tautan = el('a', '', 'Lihat produk siap pakai');
+        tautan.href = config.linkProduk;
+        tautan.target = '_blank';
+        tautan.rel = 'noopener noreferrer';
+        saran.appendChild(tautan);
+        box.appendChild(saran);
+        input.addEventListener('change', function () {
+          saran.hidden = !(input.value === terendah);
+        });
+      }
+    }
+
+    var onUbah = function () {
+      box.classList.remove('has-error');
+      err.hidden = true;
+      simpanDraft();
+    };
+    input.addEventListener('input', onUbah);
+    input.addEventListener('change', onUbah);
+
+    return {
+      f: f,
+      box: box,
+      input: input,
+      baca: baca,
+      tulis: tulis,
+      tandai: function (pesan) {
+        box.classList.add('has-error');
+        err.textContent = pesan;
+        err.hidden = false;
+      }
+    };
+  }
+
+  function cekField(ff) {
+    var v = ff.baca();
+    var kosong = Array.isArray(v) ? v.length === 0 : String(v).trim() === '';
+    if (ff.f.wajib && kosong) return 'Wajib diisi.';
+    if (!kosong && ff.f.tipe === 'tel') {
+      var digit = String(v).replace(/\D/g, '');
+      if (digit.length < 9 || digit.length > 15) return 'Nomor WhatsApp tidak valid.';
+    }
+    if (!kosong && ff.f.cek === 'url' && !/^(https?:\/\/)?[^\s\/]+\.[^\s]+$/i.test(String(v).trim())) {
+      return 'Link tidak valid. Tempel link lengkap.';
+    }
+    return null;
+  }
+
+  function validasiLangkah(i) {
+    var pertama = null;
+    langkahDef[i].k.forEach(function (k) {
+      var ff = petaField[k];
+      var salah = cekField(ff);
+      if (salah) {
+        ff.tandai(salah);
+        if (!pertama) pertama = ff;
+      }
+    });
+    return pertama;
+  }
+
+  function bukaForm(kunci) {
+    kunciAktif = kunci;
+    laporFunnel(kunci, 'pilih');
+    var def = FORMS[kunci];
+    $('formJudul').textContent = def.judul;
+    $('formSub').textContent = def.sub;
+    $('formBanner').hidden = true;
+
+    var draft = muatDraft(kunci);
+    var adaIsiDraft = false;
+    if (draft && typeof draft === 'object') {
+      adaIsiDraft = Object.keys(draft).some(function (k) {
+        if (k === 'afiliator' && draft[k] === 'Lainnya') return false;
+        var val = draft[k];
+        return Array.isArray(val) ? val.length > 0 : String(val || '').trim() !== '';
+      });
+    }
+    $('draftBar').hidden = !adaIsiDraft;
+
+    var isi = $('formIsi');
+    isi.textContent = '';
+    petaField = {};
+    daftarField = def.fields.map(function (f) {
+      var ff = buatField(f, draft ? draft[f.k] : null);
+      petaField[f.k] = ff;
+      return ff;
+    });
+
+    langkahDef = def.langkah;
+    langkahBox = langkahDef.map(function (l) {
+      var box = el('div', 'langkah-box');
+      l.k.forEach(function (k) { box.appendChild(petaField[k].box); });
+      isi.appendChild(box);
+      return box;
+    });
+
+    var jebakan = el('div', 'jebakan');
+    jebakan.setAttribute('aria-hidden', 'true');
+    jebakanInput = document.createElement('input');
+    jebakanInput.type = 'text';
+    jebakanInput.name = 'hp_check';
+    jebakanInput.tabIndex = -1;
+    jebakanInput.autocomplete = 'off';
+    jebakan.appendChild(jebakanInput);
+    isi.appendChild(jebakan);
+
+    var bar = $('progresBar');
+    bar.textContent = '';
+    langkahDef.forEach(function () { bar.appendChild(document.createElement('span')); });
+
+    waktuBuka = Date.now();
+    tampil('viewForm');
+    tampilLangkah(0, false);
+  }
+
+  function tampilLangkah(i, gulir) {
+    idxLangkah = i;
+    var total = langkahDef.length;
+    langkahBox.forEach(function (b, j) { b.hidden = (j !== i); });
+    animasi(langkahBox[i]);
+
+    if (i === 1) laporFunnel(kunciAktif, 'langkah_2');
+    else if (i === 2) laporFunnel(kunciAktif, 'langkah_3');
+
+    $('progres').hidden = total < 2;
+    $('progresTeks').textContent = 'Langkah ' + (i + 1) + ' dari ' + total + ' \u00B7 ' + langkahDef[i].judul;
+    var segmen = $('progresBar').children;
+    for (var j = 0; j < segmen.length; j++) segmen[j].classList.toggle('on', j <= i);
+
+    $('catatanPrivasi').hidden = (i !== total - 1);
+    $('btnSebelum').hidden = (i === 0);
+    var lanjut = $('btnLanjut');
+    lanjut.disabled = false;
+    lanjut.textContent = i < total - 1 ? 'Lanjut' : 'Kirim permintaan';
+    if (gulir) $('viewForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function tampilBanner(pesan) {
+    var b = $('formBanner');
+    b.textContent = pesan;
+    b.hidden = false;
+    b.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  function lanjut() {
+    $('formBanner').hidden = true;
+    var salah = validasiLangkah(idxLangkah);
+    if (salah) {
+      salah.box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    if (idxLangkah < langkahDef.length - 1) {
+      tampilLangkah(idxLangkah + 1, true);
+      return;
+    }
+    kirim();
+  }
+
+  function sebelum() {
+    $('formBanner').hidden = true;
+    if (idxLangkah > 0) tampilLangkah(idxLangkah - 1, true);
+  }
+
+  function kirim() {
+    for (var i = 0; i < langkahDef.length; i++) {
+      var salah = validasiLangkah(i);
+      if (salah) {
+        tampilLangkah(i, true);
+        return;
+      }
+    }
+
+    var data = {};
+    daftarField.forEach(function (ff) { data[ff.f.k] = ff.baca(); });
+
+    data._jebakan = jebakanInput ? jebakanInput.value : '';
+    data._detik = Math.round((Date.now() - waktuBuka) / 1000);
+    data._id = ID_VISITOR;
+
+    var tombol = $('btnLanjut');
+    tombol.disabled = true;
+    tombol.textContent = 'Mengirim...';
+
+    function pulih() {
+      tombol.disabled = false;
+      tombol.textContent = 'Kirim permintaan';
+    }
+
+    apiPost(FORMS[kunciAktif].fungsi, { data: data }, function (res) {
+      if (!res || !res.ok) {
+        pulih();
+        tampilBanner((res && res.pesan) || 'Permintaan belum terkirim. Coba lagi.');
+        return;
+      }
+      hapusDraft(kunciAktif);
+      tampilSukses(res);
+    }, function () {
+      pulih();
+      tampilBanner('Gagal terhubung ke server. Periksa koneksi lalu coba lagi.');
+    });
+  }
+
+  function salinTeks(teks, tombol, labelSukses) {
+    var asli = tombol.textContent;
+    function berhasil() {
+      tombol.textContent = labelSukses || 'Tersalin!';
+      clearTimeout(tombol._timer);
+      tombol._timer = setTimeout(function () { tombol.textContent = asli; }, 2500);
+    }
+    function cadangan() {
+      var t = document.createElement('textarea');
+      t.value = teks;
+      t.style.position = 'fixed';
+      t.style.opacity = '0';
+      document.body.appendChild(t);
+      t.select();
+      try { document.execCommand('copy'); berhasil(); } catch (e) { /* abaikan */ }
+      document.body.removeChild(t);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(teks).then(berhasil, cadangan);
+    } else {
+      cadangan();
+    }
+  }
+
+  function tampilSukses(res) {
+    $('suksesId').textContent = 'ID: ' + res.id;
+
+    var est = $('suksesEstimasi');
+    est.textContent = '';
+    if (config && config.estimasiBalas) {
+      est.appendChild(document.createTextNode('Setelah pesan terkirim, biasanya kami balas dalam '));
+      est.appendChild(el('b', '', config.estimasiBalas));
+      est.appendChild(document.createTextNode('.'));
+      est.hidden = false;
+    } else {
+      est.hidden = true;
+    }
+
+    var a = $('btnWA');
+    if (/^https:\/\/wa\.me\//i.test(res.waUrl || '')) {
+      a.href = res.waUrl;
+      a.hidden = false;
+    } else {
+      a.hidden = true;
+    }
+
+    ringkasanTerakhir = res.waText || '';
+    var btnSalin = $('btnSalinRingkasan');
+    btnSalin.textContent = 'Salin ringkasan';
+    btnSalin.hidden = !ringkasanTerakhir;
+
+    tampil('viewSukses');
+  }
+
+  /* ---------- Tombol & Event ---------- */
+
+  $('btnLanjut').addEventListener('click', lanjut);
+  $('btnSebelum').addEventListener('click', sebelum);
+  $('btnKembali').addEventListener('click', function () { tampil('viewPilih'); });
+  $('btnResetDraft').addEventListener('click', function () {
+    if (!kunciAktif) return;
+    hapusDraft(kunciAktif);
+    daftarField.forEach(function (ff) { ff.tulis(''); });
+    $('draftBar').hidden = true;
+    tampilLangkah(0, false);
+  });
+  $('btnSalinRingkasan').addEventListener('click', function () {
+    if (ringkasanTerakhir) salinTeks(ringkasanTerakhir, $('btnSalinRingkasan'), 'Ringkasan tersalin!');
+  });
+  $('btnLagi').addEventListener('click', function () {
+    $('formIsi').textContent = '';
+    daftarField = [];
+    petaField = {};
+    langkahBox = [];
+    langkahDef = [];
+    jebakanInput = null;
+    ringkasanTerakhir = '';
+    tampil('viewPilih');
+  });
+  $('btnUlang').addEventListener('click', muat);
+
+  // Cek status klien
+  $('btnBukaCekStatus').addEventListener('click', bukaCekStatus);
+  $('btnKembaliStatus').addEventListener('click', function () { tampil('viewPilih'); });
+  $('btnCariStatus').addEventListener('click', jalankanCekStatus);
+  $('fCariStatus').addEventListener('keydown', function (e) { if (e.key === 'Enter') jalankanCekStatus(); });
+
+  muat();
+})();
+</script>
+</body>
+</html>
