@@ -1,0 +1,1733 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#eef2ec">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="description" content="Portal Partner & Afiliator resmi AURUM Project. Daftar menjadi afiliator, cek komisi proyek, akses Bank Konten, dan setor video mandiri.">
+<title>Portal Partner &amp; Afiliator — AURUM Project</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="/config.js"></script>
+<style>
+  :root {
+    --lime: #a8e62f;
+    --lime-dark: #96d21f;
+    --lime-soft: #e9f8cc;
+    --green: #14532d;
+    --text: #1c2a22;
+    --muted: #6b7a72;
+    --bg: #eef2ec;
+    --card: #ffffff;
+    --line: #dfe6dc;
+    --pill-bg: #e3e9df;
+    --error: #d93a3a;
+    --error-bg: #fff6f6;
+    --warn: #92400e;
+    --warn-bg: #fef3c7;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+  body {
+    min-height: 100dvh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 600px; width: 100%; min-width: 0; margin: 0 auto; padding: 22px 16px 60px; }
+  [hidden] { display: none !important; }
+
+  @keyframes masuk {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .masuk { animation: masuk .25s ease both; }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  }
+
+  /* Header */
+  .top-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    margin-bottom: 16px; flex-wrap: wrap;
+  }
+  .hero-top {
+    display: inline-flex; align-items: center; gap: 11px;
+    text-decoration: none; color: inherit; min-width: 0;
+  }
+  .logo {
+    flex: 0 0 42px; width: 42px; height: 42px; border-radius: 13px;
+    background: var(--lime); color: var(--green);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 20px; overflow: hidden;
+    box-shadow: 0 5px 14px rgba(168, 230, 47, .38);
+  }
+  .logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .brand {
+    display: inline-block;
+    background: var(--card);
+    color: var(--green);
+    font-weight: 800;
+    letter-spacing: .05em;
+    font-size: 12.5px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1.5px solid var(--line);
+    white-space: nowrap;
+  }
+  .kembali {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: none; border: 0; padding: 6px 2px; margin: 0;
+    color: var(--muted); font: inherit; font-size: 13.5px; font-weight: 700;
+    cursor: pointer; text-decoration: none; white-space: nowrap;
+  }
+  .kembali:hover { color: var(--green); }
+
+  .portal-pill {
+    display: inline-block; background: var(--lime-soft); color: var(--green);
+    font-size: 11.5px; font-weight: 800; letter-spacing: .04em;
+    padding: 4px 11px; border-radius: 999px; margin-bottom: 10px;
+  }
+  h1 { font-size: 25px; line-height: 1.25; margin: 0 0 6px; font-weight: 800; color: var(--green); }
+  .lead { margin: 0 0 18px; color: var(--muted); font-size: 14.5px; }
+
+  /* Tabs Portal */
+  .tabs {
+    display: flex; gap: 4px; background: var(--pill-bg); padding: 5px;
+    border-radius: 999px; margin-bottom: 16px;
+  }
+  .tabs button {
+    flex: 1 1 0; border: 0; background: transparent; color: var(--muted);
+    font: inherit; font-size: 13.5px; font-weight: 700; padding: 10px 12px;
+    border-radius: 999px; cursor: pointer; transition: background .15s, color .15s;
+    white-space: nowrap; min-width: 0;
+  }
+  .tabs button.aktif {
+    background: var(--lime); color: var(--green);
+    box-shadow: 0 3px 10px rgba(168, 230, 47, .38);
+  }
+
+  /* Panel & Cards */
+  .panel {
+    background: var(--card);
+    border-radius: 22px;
+    padding: 20px 18px;
+    box-shadow: 0 10px 28px rgba(20, 83, 45, .07);
+    margin-bottom: 14px;
+    min-width: 0;
+  }
+  .panel h2 { margin: 0 0 4px; font-size: 19px; font-weight: 800; color: var(--green); }
+  .panel h3 { margin: 0 0 6px; font-size: 16px; font-weight: 800; color: var(--green); }
+  .panel .sub { margin: 0 0 16px; color: var(--muted); font-size: 13.8px; }
+
+  /* Info Skema Komisi */
+  .info-box {
+    background: linear-gradient(135deg, #14532d 0%, #1b6b3b 100%);
+    color: #fff; border-radius: 18px; padding: 16px; margin-bottom: 16px;
+  }
+  .info-box h3 { margin: 0 0 8px; font-size: 15.5px; font-weight: 800; color: #fff; }
+  .komisi-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .komisi-pill {
+    display: inline-block; background: var(--lime); color: var(--green);
+    font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px;
+  }
+  .info-teks {
+    font-size: 13.3px; color: #e4f9eb; white-space: pre-line; margin: 0; line-height: 1.55;
+    word-break: break-word;
+  }
+  .info-lynk-btn {
+    display: inline-flex; align-items: center; gap: 5px;
+    margin-top: 12px; background: rgba(255, 255, 255, .14); color: #fff;
+    border: 1px solid rgba(255, 255, 255, .32); border-radius: 10px;
+    padding: 8px 13px; font-size: 13px; font-weight: 700; text-decoration: none;
+    transition: background .15s;
+  }
+  .info-lynk-btn:hover { background: rgba(255, 255, 255, .24); }
+
+  /* Teaser & Kartu Bank Konten */
+  .konten-teaser {
+    background: var(--lime-soft); border: 1.5px solid #cbe3b8;
+    border-radius: 14px; padding: 11px 13px; margin-bottom: 16px;
+    font-size: 13px; color: var(--green); line-height: 1.48;
+  }
+  .konten-teaser b { font-weight: 800; }
+
+  .konten-card {
+    background: #f8fbf4; border: 1.5px solid #c9e1b7;
+    border-radius: 16px; padding: 15px; margin-bottom: 14px;
+    text-align: left;
+  }
+  .konten-card h3 {
+    margin: 0 0 8px; font-size: 15.5px; font-weight: 800; color: var(--green);
+    display: flex; align-items: center; gap: 7px; flex-wrap: wrap;
+  }
+  .tarif-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .tarif-pill {
+    display: inline-block; background: #fff; border: 1.5px solid #cbe3b8;
+    color: var(--green); font-size: 12px; font-weight: 800;
+    padding: 4px 10px; border-radius: 999px;
+  }
+  .tarif-pill.meta {
+    background: #f0f5ea; border-color: #d6e4c8; font-weight: 700;
+  }
+  .aturan-teks {
+    font-size: 13px; color: var(--text); white-space: pre-line;
+    margin: 0 0 12px; line-height: 1.55; word-break: break-word;
+  }
+  .konten-aksi { display: flex; gap: 8px; flex-wrap: wrap; }
+  .konten-aksi .btn { flex: 1 1 160px; height: 42px; font-size: 13.5px; margin-top: 0; }
+
+  /* Form Inputs */
+  .field { margin-bottom: 14px; min-width: 0; }
+  .field label.lab { display: block; font-size: 13.5px; font-weight: 700; margin-bottom: 6px; }
+  .bantu { color: var(--muted); font-size: 12.3px; margin: -2px 0 6px; }
+  .field > .bantu:last-child { margin: 6px 0 0; }
+  .req { color: var(--error); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .field input[type=text],
+  .field input[type=tel],
+  .field input[type=number],
+  .field input[type=url],
+  .field select,
+  .field textarea {
+    width: 100%;
+    font: inherit; font-size: 16px; color: var(--text);
+    background: #fff;
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    padding: 11px 13px;
+    transition: border-color .15s, box-shadow .15s;
+    appearance: none; -webkit-appearance: none;
+    min-width: 0;
+  }
+  .field select {
+    padding-right: 38px;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%236b7a72' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><path d='m6 9 6 6 6-6'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+  }
+  .field textarea { min-height: 88px; resize: vertical; }
+  .field input:focus, .field select:focus, .field textarea:focus {
+    outline: none;
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px rgba(168, 230, 47, .4);
+  }
+  .field input::placeholder, .field textarea::placeholder { color: #a4afa8; }
+  .field.has-error input, .field.has-error select, .field.has-error textarea {
+    border-color: var(--error); background: var(--error-bg);
+  }
+  .err { color: var(--error); font-size: 12.5px; margin: 5px 0 0; }
+
+  .sec-judul {
+    font-size: 12.5px; font-weight: 800; color: var(--green);
+    letter-spacing: .04em; text-transform: uppercase;
+    margin: 18px 0 10px; padding-top: 14px; border-top: 1px dashed var(--line);
+  }
+
+  .check-wrap {
+    display: flex; align-items: flex-start; gap: 10px;
+    background: #f8fbf4; border: 1.5px solid var(--line);
+    border-radius: 12px; padding: 11px 12px; margin-bottom: 14px;
+    cursor: pointer; font-size: 13px; color: var(--text); line-height: 1.45;
+  }
+  .check-wrap input[type=checkbox] {
+    width: 18px; height: 18px; flex: 0 0 18px; margin: 1px 0 0;
+    accent-color: var(--green); cursor: pointer;
+  }
+
+  .estimasi-bar {
+    background: var(--lime-soft); border: 1.5px solid #cbe3b8;
+    border-radius: 12px; padding: 9px 12px; margin-bottom: 14px;
+    font-size: 13px; font-weight: 700; color: var(--green);
+  }
+
+  .jebakan { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    width: 100%; height: 50px; padding: 0 16px;
+    border: 0; border-radius: 14px;
+    font: inherit; font-size: 15.5px; font-weight: 800;
+    cursor: pointer; text-decoration: none;
+    transition: background .15s, border-color .15s, transform .1s;
+    text-align: center;
+  }
+  .btn.primary { background: var(--lime); color: var(--green); }
+  .btn.primary:hover { background: var(--lime-dark); }
+  .btn.primary:active { transform: scale(.99); }
+  .btn.primary:disabled { opacity: .6; cursor: not-allowed; }
+  .btn.sekunder {
+    background: #fff; color: var(--green); border: 1.5px solid var(--line);
+    height: 44px; font-size: 14px; margin-top: 8px;
+  }
+  .btn.sekunder:hover { border-color: var(--green); background: var(--lime-soft); }
+  .btn.wa {
+    background: #dcfce7; color: #166534; border: 1.5px solid #bbf7d0;
+    height: 44px; font-size: 14px; margin-top: 8px;
+  }
+  .btn.wa:hover { background: #bbf7d0; }
+  .btn.kecil { height: 38px; font-size: 13px; border-radius: 10px; width: auto; padding: 0 13px; margin-top: 0; }
+  .btn.ghost { background: transparent; color: var(--muted); height: 42px; font-size: 14px; font-weight: 700; margin-top: 6px; }
+  .btn.ghost:hover { color: var(--green); }
+
+  /* Alert Banners */
+  .banner {
+    background: var(--error-bg); color: var(--error);
+    border: 1.5px solid #f3c2c2; border-radius: 12px;
+    padding: 10px 13px; font-size: 13.3px; margin-bottom: 14px;
+    word-break: break-word;
+  }
+  .banner.ok {
+    background: #f0fdf4; color: #166534; border-color: #bbf7d0;
+  }
+  .banner.warn {
+    background: #fffbeb; color: #92400e; border-color: #fde68a;
+  }
+
+  /* Sukses Daftar */
+  .sukses { text-align: center; padding: 8px 2px 4px; }
+  .centang {
+    width: 72px; height: 72px; border-radius: 50%;
+    background: var(--lime); color: var(--green);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 14px;
+    box-shadow: 0 8px 20px rgba(168, 230, 47, .42);
+  }
+  .centang svg { width: 34px; height: 34px; stroke: currentColor; fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .idbox {
+    display: inline-block; background: var(--lime-soft); color: var(--green);
+    font-size: 13px; font-weight: 800; letter-spacing: .03em;
+    padding: 6px 14px; border-radius: 999px; margin: 4px 0 14px;
+    word-break: break-all;
+  }
+
+  /* Copy Code Box */
+  .copy-card {
+    background: #f8faf6; border: 1.5px solid var(--line); border-radius: 14px;
+    padding: 13px; margin-bottom: 12px; text-align: left;
+  }
+  .copy-card .lbl { font-size: 12px; font-weight: 800; color: var(--muted); margin-bottom: 6px; text-transform: uppercase; letter-spacing: .03em; }
+  .copy-card code {
+    display: block; background: #fff; border: 1.5px solid var(--line); border-radius: 10px;
+    padding: 9px 11px; font-size: 13px; word-break: break-all; margin-bottom: 8px; color: var(--text);
+  }
+  .copy-card textarea {
+    width: 100%; font: inherit; font-size: 13.5px; color: var(--text);
+    background: #fff; border: 1.5px solid var(--line); border-radius: 10px;
+    padding: 9px 11px; min-height: 76px; resize: none; margin-bottom: 8px;
+  }
+  .copy-card .btn { margin-top: 0; height: 40px; font-size: 13.5px; }
+
+  /* Dashboard Hasil Cek Komisi */
+  .profil-card {
+    background: #f8faf6; border: 1.5px solid var(--line); border-radius: 16px;
+    padding: 14px; margin-bottom: 14px;
+  }
+  .profil-top {
+    display: flex; align-items: flex-start; justify-content: space-between;
+    gap: 10px; flex-wrap: wrap; margin-bottom: 8px;
+  }
+  .profil-nama { font-size: 17px; font-weight: 800; color: var(--green); line-height: 1.25; }
+  .profil-meta { font-size: 12.8px; color: var(--muted); display: grid; gap: 2px; word-break: break-word; }
+  .profil-meta b { color: var(--text); font-weight: 700; }
+  .profil-aksi { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+
+  .stats-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px;
+  }
+  .stats-grid.dua { grid-template-columns: repeat(2, 1fr); }
+  .stat-card {
+    background: #f8faf6; border: 1.5px solid var(--line); border-radius: 14px;
+    padding: 11px 10px; text-align: center; min-width: 0;
+  }
+  .stat-card.sorot {
+    background: var(--lime-soft); border-color: #cbe3b8;
+    grid-column: 1 / -1; padding: 13px 14px;
+  }
+  .stat-val { font-size: 16.5px; font-weight: 800; color: var(--green); line-height: 1.2; word-break: break-word; }
+  .stat-card.sorot .stat-val { font-size: 22px; }
+  .stat-lbl { font-size: 11.5px; font-weight: 700; color: var(--muted); margin-top: 3px; }
+  .stat-note { font-size: 12px; color: var(--green); margin-top: 5px; font-weight: 600; }
+
+  /* Status Pills */
+  .st-pill {
+    display: inline-block; font-size: 11.2px; font-weight: 800;
+    padding: 3px 9px; border-radius: 999px; white-space: nowrap;
+  }
+  .st-baru, .st-menunggu-review { background: #fef3c7; color: #92400e; }
+  .st-dihubungi { background: #dbeafe; color: #1e40af; }
+  .st-penawaran-terkirim { background: #ede9fe; color: #5b21b6; }
+  .st-deal, .st-disetujui, .st-aktif, .st-sudah-dibayar { background: #dcfce7; color: #166534; }
+  .st-ditolak { background: #fee2e2; color: #b91c1c; }
+  .st-batal, .st-nonaktif { background: #eceeed; color: #5b6660; }
+  .st-belum-dibayar { background: #fef3c7; color: #92400e; }
+
+  /* Riwayat List */
+  .list-item {
+    border: 1.5px solid var(--line); border-radius: 14px; padding: 12px;
+    margin-bottom: 8px; background: #fff; min-width: 0;
+  }
+  .list-item:last-child { margin-bottom: 0; }
+  .list-top {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 8px; margin-bottom: 5px; flex-wrap: wrap;
+  }
+  .list-id { font-size: 12.8px; font-weight: 800; color: var(--green); }
+  .list-badges { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
+  .list-meta { font-size: 12.6px; color: var(--muted); word-break: break-word; line-height: 1.48; }
+  .list-meta b { color: var(--text); font-weight: 700; }
+  .list-link { color: var(--green); font-weight: 800; text-decoration: underline; word-break: break-all; }
+  .kosong {
+    text-align: center; color: var(--muted); font-size: 13.3px;
+    padding: 18px 10px; background: #f8faf6; border: 1.5px dashed var(--line); border-radius: 12px;
+  }
+
+  .muat { text-align: center; color: var(--muted); padding: 44px 0; font-size: 14.5px; }
+  .privasi { margin: 2px 0 12px; font-size: 12.2px; color: var(--muted); text-align: center; }
+
+  .foot {
+    text-align: center; color: var(--muted); font-size: 12.5px;
+    margin-top: 26px; padding-bottom: 8px;
+  }
+  .foot a { color: var(--green); font-weight: 700; text-decoration: none; }
+  .foot a:hover { text-decoration: underline; }
+
+  #toast {
+    position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 16px);
+    background: var(--green); color: #fff; padding: 10px 18px; border-radius: 999px;
+    font-size: 13.5px; font-weight: 700; opacity: 0; pointer-events: none;
+    transition: opacity .2s, transform .2s; z-index: 60; max-width: 90vw; text-align: center;
+  }
+  #toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (max-width: 480px) {
+    .grid2 { grid-template-columns: 1fr; gap: 0; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .tabs button { font-size: 12.8px; padding: 9px 8px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="top-bar">
+      <a class="hero-top" href="/">
+        <span class="logo" id="logo">A</span>
+        <span class="brand" id="brand">AURUM</span>
+      </a>
+      <a class="kembali" href="/">&larr; Form request</a>
+    </div>
+    <span class="portal-pill">PORTAL PARTNER &amp; AFILIASI</span>
+    <h1>Gabung &amp; Pantau Komisi Afiliator</h1>
+    <p class="lead">Dapatkan komisi dari setiap proyek deal maupun produk digital, akses Bank Konten Drive, dan setor video promosi langsung dari sini.</p>
+  </header>
+
+  <div id="viewMuat" class="muat">Memuat portal afiliasi...</div>
+
+  <div id="viewError" class="panel" hidden>
+    <p id="errorPesan" style="margin:0 0 14px">Portal belum bisa dimuat. Periksa koneksi internet kamu lalu coba lagi.</p>
+    <button class="btn primary" id="btnUlang" type="button">Coba lagi</button>
+  </div>
+
+  <!-- PORTAL UTAMA (TAB DAFTAR & TAB CEK KOMISI) -->
+  <div id="viewPortal" hidden>
+    <div class="tabs" role="tablist">
+      <button type="button" id="tabBtnDaftar" role="tab" data-tab="daftar">Daftar Partner Baru</button>
+      <button type="button" id="tabBtnCek" role="tab" data-tab="cek">Cek Komisi &amp; Link</button>
+    </div>
+
+    <!-- TAB 1: DAFTAR PARTNER BARU -->
+    <section id="paneDaftar" class="panel">
+      <h2>Daftar Jadi Afiliator</h2>
+      <p class="sub">Gratis dan langsung aktif. Link referral khusus dan akses Bank Konten langsung diberikan setelah mendaftar.</p>
+
+      <div class="info-box" id="boxInfoKomisi">
+        <h3>Skema Komisi Partner</h3>
+        <div class="komisi-pills" id="komisiPills"></div>
+        <p class="info-teks" id="infoAfilTeks"></p>
+        <a class="info-lynk-btn" id="btnLihatLynk" href="#" target="_blank" rel="noopener noreferrer" hidden>Lihat produk Lynk.id AURUM &#8599;</a>
+      </div>
+
+      <div class="konten-teaser" id="kontenTeaser" hidden></div>
+
+      <div id="daftarBannerErr" class="banner" hidden></div>
+
+      <div class="field" id="wrapDaftarNama">
+        <label class="lab" for="fDaftarNama">Nama lengkap atau panggilan <span class="req">*</span></label>
+        <input type="text" id="fDaftarNama" maxlength="60" placeholder="Contoh: Raka Pratama">
+        <p class="bantu">Nama ini juga tampil pada pilihan "Dapat info dari siapa" di formulir klien.</p>
+        <p class="err" id="errDaftarNama" hidden></p>
+      </div>
+
+      <div class="field" id="wrapDaftarWa">
+        <label class="lab" for="fDaftarWa">Nomor WhatsApp aktif <span class="req">*</span></label>
+        <input type="tel" id="fDaftarWa" inputmode="tel" maxlength="20" placeholder="Contoh: 081234567890">
+        <p class="bantu">Dipakai untuk konfirmasi pencairan komisi dan verifikasi cek saldo (4 digit terakhir).</p>
+        <p class="err" id="errDaftarWa" hidden></p>
+      </div>
+
+      <div class="sec-judul">Rekening / E-Wallet Pencairan (Opsional)</div>
+
+      <div class="field" id="wrapDaftarBank">
+        <label class="lab" for="fDaftarBank">Bank / E-Wallet</label>
+        <select id="fDaftarBank"></select>
+        <p class="err" id="errDaftarBank" hidden></p>
+      </div>
+
+      <div class="field" id="wrapDaftarBankLain" hidden>
+        <label class="lab" for="fDaftarBankLain">Nama Bank / E-Wallet lainnya <span class="req">*</span></label>
+        <input type="text" id="fDaftarBankLain" maxlength="40" placeholder="Contoh: Jenius / Bank Mega">
+        <p class="err" id="errDaftarBankLain" hidden></p>
+      </div>
+
+      <div class="grid2">
+        <div class="field" id="wrapDaftarNoRek">
+          <label class="lab" for="fDaftarNoRek">No. Rekening / E-Wallet</label>
+          <input type="text" id="fDaftarNoRek" inputmode="numeric" maxlength="40" placeholder="1234567890">
+          <p class="err" id="errDaftarNoRek" hidden></p>
+        </div>
+        <div class="field" id="wrapDaftarAtasNama">
+          <label class="lab" for="fDaftarAtasNama">Atas Nama Rekening</label>
+          <input type="text" id="fDaftarAtasNama" maxlength="60" placeholder="Nama pemilik rekening">
+          <p class="err" id="errDaftarAtasNama" hidden></p>
+        </div>
+      </div>
+
+      <div class="jebakan" aria-hidden="true">
+        <input type="text" id="fDaftarJebakan" tabindex="-1" autocomplete="off">
+      </div>
+
+      <p class="privasi">Data kamu hanya dipakai untuk pencatatan referral, konfirmasi konten, dan transfer komisi.</p>
+      <button class="btn primary" id="btnKirimDaftar" type="button">Daftar &amp; dapatkan link referral</button>
+    </section>
+
+    <!-- TAB 2: CEK KOMISI, BANK KONTEN & SETOR VIDEO MANDIRI -->
+    <section id="paneCek" hidden>
+      <div class="panel" id="panelCekLogin">
+        <h2>Cek Komisi, Link &amp; Saldo Konten</h2>
+        <p class="sub">Masukkan Kode Referral (atau ID Partner) beserta 4 digit terakhir nomor WhatsApp yang terdaftar.</p>
+
+        <div id="cekBannerErr" class="banner" hidden></div>
+
+        <div class="grid2">
+          <div class="field">
+            <label class="lab" for="fCekKode">Kode Referral / ID Partner</label>
+            <input type="text" id="fCekKode" maxlength="60" placeholder="Contoh: raka atau AFF-003">
+          </div>
+          <div class="field">
+            <label class="lab" for="fCekWa4">4 Digit Terakhir WA</label>
+            <input type="tel" id="fCekWa4" inputmode="numeric" maxlength="4" placeholder="Contoh: 7890">
+          </div>
+        </div>
+
+        <button class="btn primary" id="btnKirimCek" type="button">Tampilkan statistik &amp; saldo</button>
+        <p class="privasi" style="margin:10px 0 0">Data verifikasi hanya dipakai sementara saat halaman terbuka dan tidak disimpan di perangkat.</p>
+      </div>
+
+      <div id="hasilCekBox" hidden></div>
+    </section>
+  </div>
+
+  <!-- HALAMAN SUKSES PENDAFTARAN -->
+  <section id="viewSuksesDaftar" class="panel" hidden>
+    <div class="sukses">
+      <div class="centang">
+        <svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+      </div>
+      <h2>Pendaftaran berhasil</h2>
+      <div class="idbox" id="suksesAfilId"></div>
+      <p class="sub" style="margin-bottom:14px">Bagikan link referral di bawah. Setiap proyek deal yang masuk lewat link ini otomatis tercatat atas nama kamu.</p>
+
+      <div class="copy-card">
+        <div class="lbl">Link Referral Khusus Kamu</div>
+        <code id="suksesAfilLink"></code>
+        <button class="btn primary" id="btnSalinLinkDaftar" type="button">Salin link referral</button>
+      </div>
+
+      <div class="copy-card">
+        <div class="lbl">Template Teks Promosi Siap Sebar</div>
+        <textarea id="suksesAfilPromo" readonly></textarea>
+        <button class="btn sekunder" id="btnSalinPromoDaftar" type="button">Salin teks promosi</button>
+      </div>
+
+      <div id="suksesKontenBox"></div>
+
+      <button class="btn primary" id="btnKeCekDariSukses" type="button" style="margin-top:6px">Buka tab Cek Komisi &amp; Setor Konten</button>
+      <button class="btn ghost" id="btnDaftarLagi" type="button">Daftarkan partner lain</button>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <a href="https://katalog-produk-aurum.vercel.app/" target="_blank" rel="noopener noreferrer">Dibuat oleh AURUM PROJECT</a>
+  </footer>
+</div>
+
+<div id="toast"></div>
+
+<script>
+(function () {
+  if ('scrollRestoration' in history) {
+    history.scrollRestoration = 'manual';
+  }
+
+  var PARAMS = new URLSearchParams(window.location.search || '');
+  var TAB_AWAL = String(PARAMS.get('tab') || '').toLowerCase().trim() === 'cek' ? 'cek' : 'daftar';
+
+  var API_URL = (window.AURUM_CONFIG && typeof window.AURUM_CONFIG.API_URL === 'string')
+    ? window.AURUM_CONFIG.API_URL.trim()
+    : '';
+  var CFG_CACHE_KEY = 'aurum_cfg_cache_v7';
+  var CFG_CACHE_TTL = 600000; // 10 menit
+
+  var config = null;
+  var tabAktif = TAB_AWAL;
+  var viewAktif = 'viewMuat';
+  var waktuBukaDaftar = 0;
+
+  // Kredensial cek komisi hanya disimpan di memori sementara selama tab terbuka.
+  var kredensialCek = null;
+  var dataHasilCek = null;
+  var kodeDariSukses = '';
+  var pesanSetorSukses = '';
+
+  function acak() {
+    return Math.random().toString(36).slice(2, 12) + Date.now().toString(36);
+  }
+
+  var ID_VISITOR = (function () {
+    try {
+      var v = localStorage.getItem('aurum_vid');
+      if (v) return v;
+      v = acak();
+      localStorage.setItem('aurum_vid', v);
+      return v;
+    } catch (e) {
+      return acak();
+    }
+  })();
+
+  function $(id) { return document.getElementById(id); }
+
+  function el(tag, cls, teks) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (teks !== undefined) e.textContent = teks;
+    return e;
+  }
+
+  function rupiah(n) {
+    return 'Rp ' + Math.round(Number(n) || 0).toLocaleString('id-ID');
+  }
+
+  function slugKelas(s) {
+    return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  }
+
+  function amanHttps(url) {
+    return /^https:\/\/\S+$/i.test(String(url || '').trim());
+  }
+
+  function normalisasiLogo(url) {
+    url = String(url || '').trim();
+    if (!url) return '';
+    var m1 = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/i);
+    if (m1) return 'https://lh3.googleusercontent.com/d/' + m1[1];
+    var m2 = url.match(/drive\.google\.com\/(?:open|uc)\?.*?id=([a-zA-Z0-9_-]+)/i);
+    if (m2) return 'https://lh3.googleusercontent.com/d/' + m2[1];
+    return url;
+  }
+
+  function toast(pesan) {
+    var t = $('toast');
+    t.textContent = pesan;
+    t.classList.add('show');
+    clearTimeout(t._timer);
+    t._timer = setTimeout(function () { t.classList.remove('show'); }, 2800);
+  }
+
+  function animasi(e) {
+    if (!e) return;
+    e.classList.remove('masuk');
+    void e.offsetWidth;
+    e.classList.add('masuk');
+  }
+
+  function tampilView(nama) {
+    viewAktif = nama;
+    ['viewMuat', 'viewError', 'viewPortal', 'viewSuksesDaftar'].forEach(function (id) {
+      $(id).hidden = (id !== nama);
+    });
+    animasi($(nama));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function salinTeks(teks, tombol, labelSukses) {
+    var asli = tombol ? tombol.textContent : '';
+    function berhasil() {
+      toast(labelSukses || 'Tersalin!');
+      if (tombol) {
+        tombol.textContent = labelSukses || 'Tersalin!';
+        clearTimeout(tombol._timer);
+        tombol._timer = setTimeout(function () { tombol.textContent = asli; }, 2200);
+      }
+    }
+    function cadangan() {
+      var t = document.createElement('textarea');
+      t.value = teks;
+      t.style.position = 'fixed';
+      t.style.opacity = '0';
+      document.body.appendChild(t);
+      t.select();
+      try { document.execCommand('copy'); berhasil(); } catch (e) { toast('Gagal menyalin teks.'); }
+      document.body.removeChild(t);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(teks).then(berhasil, cadangan);
+    } else {
+      cadangan();
+    }
+  }
+
+  function apiSiap() {
+    return /^https:\/\/\S+$/i.test(API_URL) && API_URL.indexOf('TEMPEL_URL') === -1;
+  }
+
+  function apiGet(action, params, cbOk, cbErr) {
+    if (!apiSiap()) {
+      if (cbErr) cbErr(new Error('API_BELUM_DIATUR'));
+      return;
+    }
+    var qs = new URLSearchParams();
+    qs.set('action', action);
+    if (params) {
+      Object.keys(params).forEach(function (k) {
+        if (params[k] !== undefined && params[k] !== null && params[k] !== '') {
+          qs.set(k, String(params[k]));
+        }
+      });
+    }
+    var sep = API_URL.indexOf('?') === -1 ? '?' : '&';
+    var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 25000) : null;
+
+    fetch(API_URL + sep + qs.toString(), {
+      method: 'GET',
+      redirect: 'follow',
+      signal: ctrl ? ctrl.signal : undefined
+    })
+      .then(function (resp) {
+        if (!resp.ok) throw new Error('HTTP ' + resp.status);
+        return resp.json();
+      })
+      .then(function (json) {
+        if (timer) clearTimeout(timer);
+        if (cbOk) cbOk(json);
+      })
+      .catch(function (err) {
+        if (timer) clearTimeout(timer);
+        if (cbErr) cbErr(err);
+      });
+  }
+
+  function apiPost(action, payload, cbOk, cbErr) {
+    if (!apiSiap()) {
+      if (cbErr) cbErr(new Error('API_BELUM_DIATUR'));
+      return;
+    }
+    var body = { action: action };
+    if (payload) {
+      Object.keys(payload).forEach(function (k) { body[k] = payload[k]; });
+    }
+    var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 25000) : null;
+
+    fetch(API_URL, {
+      method: 'POST',
+      redirect: 'follow',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(body),
+      signal: ctrl ? ctrl.signal : undefined
+    })
+      .then(function (resp) {
+        if (!resp.ok) throw new Error('HTTP ' + resp.status);
+        return resp.json();
+      })
+      .then(function (json) {
+        if (timer) clearTimeout(timer);
+        if (cbOk) cbOk(json);
+      })
+      .catch(function (err) {
+        if (timer) clearTimeout(timer);
+        if (cbErr) cbErr(err);
+      });
+  }
+
+  function bacaCacheCfg() {
+    try {
+      var raw = localStorage.getItem(CFG_CACHE_KEY);
+      if (!raw) return null;
+      var parsed = JSON.parse(raw);
+      if (!parsed || !parsed.ts || !parsed.data || !parsed.data.ok) return null;
+      if ((Date.now() - parsed.ts) > CFG_CACHE_TTL) return null;
+      return parsed.data;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function simpanCacheCfg(cfg) {
+    try {
+      var salin = {};
+      Object.keys(cfg).forEach(function (k) { salin[k] = cfg[k]; });
+      salin.afiliatorTerpilih = '';
+      localStorage.setItem(CFG_CACHE_KEY, JSON.stringify({ ts: Date.now(), data: salin }));
+    } catch (e) { /* abaikan */ }
+  }
+
+  function buatIkonFolderSvg() {
+    var ns = 'http://www.w3.org/2000/svg';
+    var svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('width', '18');
+    svg.setAttribute('height', '18');
+    svg.setAttribute('fill', 'none');
+    svg.setAttribute('stroke', 'currentColor');
+    svg.setAttribute('stroke-width', '2');
+    svg.setAttribute('stroke-linecap', 'round');
+    svg.setAttribute('stroke-linejoin', 'round');
+    var p = document.createElementNS(ns, 'path');
+    p.setAttribute('d', 'M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z');
+    svg.appendChild(p);
+    return svg;
+  }
+
+  function pasangLogo(cfg) {
+    var logo = $('logo');
+    var huruf = String(cfg.brand || 'A').trim().charAt(0).toUpperCase() || 'A';
+    var urlLogo = normalisasiLogo(cfg.linkLogo);
+    logo.textContent = '';
+    if (amanHttps(urlLogo)) {
+      var img = document.createElement('img');
+      img.alt = cfg.brand || 'Logo';
+      img.referrerPolicy = 'no-referrer';
+      img.onerror = function () { logo.textContent = huruf; };
+      img.src = urlLogo;
+      logo.appendChild(img);
+    } else {
+      logo.textContent = huruf;
+    }
+  }
+
+  function isiOpsiBank(daftar) {
+    var sel = $('fDaftarBank');
+    var nilaiLama = sel.value;
+    sel.textContent = '';
+    var optKosong = el('option', '', 'Pilih Bank / E-Wallet');
+    optKosong.value = '';
+    sel.appendChild(optKosong);
+
+    var sumber = (Array.isArray(daftar) && daftar.length) ? daftar : ['Lainnya'];
+    sumber.forEach(function (nama) {
+      var o = el('option', '', nama);
+      o.value = nama;
+      sel.appendChild(o);
+    });
+    if (nilaiLama && sumber.indexOf(nilaiLama) !== -1) {
+      sel.value = nilaiLama;
+    }
+    syncBankLainnya();
+  }
+
+  function syncBankLainnya() {
+    var isLain = $('fDaftarBank').value === 'Lainnya';
+    $('wrapDaftarBankLain').hidden = !isLain;
+    if (!isLain) {
+      $('fDaftarBankLain').value = '';
+      bersihErrField('DaftarBankLain');
+    }
+  }
+
+  function renderInfoKomisi(cfg) {
+    var pills = $('komisiPills');
+    pills.textContent = '';
+    if (cfg.komisiWebapp !== undefined && cfg.komisiWebapp !== '') {
+      pills.appendChild(el('span', 'komisi-pill', 'Web App: ' + cfg.komisiWebapp + '%'));
+    }
+    if (cfg.komisiUndangan !== undefined && cfg.komisiUndangan !== '') {
+      pills.appendChild(el('span', 'komisi-pill', 'Undangan: ' + cfg.komisiUndangan + '%'));
+    }
+    if (cfg.komisiLynk !== undefined && cfg.komisiLynk !== '') {
+      pills.appendChild(el('span', 'komisi-pill', 'Lynk.id: ' + cfg.komisiLynk + '%'));
+    }
+
+    $('infoAfilTeks').textContent = cfg.infoAfiliasi || '';
+
+    var aLynk = $('btnLihatLynk');
+    if (amanHttps(cfg.linkLynk)) {
+      aLynk.href = cfg.linkLynk;
+      aLynk.hidden = false;
+    } else {
+      aLynk.hidden = true;
+    }
+
+    // Teaser Program Buat Konten (tanpa link Drive — link Drive hanya tampil setelah daftar / verifikasi).
+    var teaser = $('kontenTeaser');
+    teaser.textContent = '';
+    var k = cfg.konten;
+    if (k && k.aktif) {
+      teaser.appendChild(el('b', '', 'Bonus Program Konten Video: '));
+      teaser.appendChild(document.createTextNode(
+        'Dapatkan bayaran tambahan per video original yang disetujui (Video Biasa ' +
+        rupiah(k.hargaVideoBiasa) + ' / Video Talking Head ' + rupiah(k.hargaVideoPro) +
+        '). Link Bank Konten Google Drive & form setor video terbuka setelah pendaftaran atau di tab Cek Komisi & Link.'
+      ));
+      teaser.hidden = false;
+    } else {
+      teaser.hidden = true;
+    }
+  }
+
+  function terapkanConfig(cfg) {
+    config = cfg;
+    $('brand').textContent = (cfg.brand || 'AURUM').toUpperCase();
+    document.title = 'Portal Partner & Afiliator \u2014 ' + (cfg.brand || 'AURUM Project');
+    pasangLogo(cfg);
+    renderInfoKomisi(cfg);
+    isiOpsiBank(cfg.bankPopuler);
+  }
+
+  function pilihTab(nama) {
+    tabAktif = nama === 'cek' ? 'cek' : 'daftar';
+    $('tabBtnDaftar').classList.toggle('aktif', tabAktif === 'daftar');
+    $('tabBtnCek').classList.toggle('aktif', tabAktif === 'cek');
+    $('tabBtnDaftar').setAttribute('aria-selected', tabAktif === 'daftar' ? 'true' : 'false');
+    $('tabBtnCek').setAttribute('aria-selected', tabAktif === 'cek' ? 'true' : 'false');
+    $('paneDaftar').hidden = (tabAktif !== 'daftar');
+    $('paneCek').hidden = (tabAktif !== 'cek');
+
+    if (tabAktif === 'daftar' && !waktuBukaDaftar) {
+      waktuBukaDaftar = Date.now();
+    }
+    animasi(tabAktif === 'daftar' ? $('paneDaftar') : $('paneCek'));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function tampilErrorMuat(pesan) {
+    $('errorPesan').textContent = pesan || 'Portal belum bisa dimuat. Periksa koneksi internet kamu lalu coba lagi.';
+    tampilView('viewError');
+  }
+
+  function muat() {
+    if (!apiSiap()) {
+      tampilErrorMuat('URL backend belum dikonfigurasi di file config.js. Hubungi admin untuk melengkapi API_URL.');
+      return;
+    }
+
+    var cached = bacaCacheCfg();
+    var tampilDariCache = false;
+    if (cached) {
+      terapkanConfig(cached);
+      waktuBukaDaftar = Date.now();
+      tampilView('viewPortal');
+      pilihTab(tabAktif);
+      tampilDariCache = true;
+    } else {
+      tampilView('viewMuat');
+    }
+
+    apiGet('getFormConfig', {}, function (cfg) {
+      if (!cfg || !cfg.ok) {
+        if (!tampilDariCache) {
+          tampilErrorMuat((cfg && cfg.pesan) || 'Gagal memuat portal afiliasi.');
+        }
+        return;
+      }
+      simpanCacheCfg(cfg);
+      terapkanConfig(cfg);
+      if (!tampilDariCache) {
+        waktuBukaDaftar = Date.now();
+        tampilView('viewPortal');
+        pilihTab(tabAktif);
+      }
+    }, function () {
+      if (!tampilDariCache) {
+        tampilErrorMuat('Portal belum bisa dimuat. Periksa koneksi internet kamu lalu coba lagi.');
+      }
+    });
+  }
+
+  /* ---------- Kartu Bank Konten (dipakai di Halaman Sukses & Tab Cek Komisi) ---------- */
+
+  function renderKontenInfoCard(parent, kObj, linkDrive, nomorWaAdmin, profilObj) {
+    parent.textContent = '';
+    if (!kObj && !amanHttps(linkDrive)) return;
+    var k = kObj || {};
+    var link = amanHttps(linkDrive) ? linkDrive : (amanHttps(k.linkBankKonten) ? k.linkBankKonten : '');
+
+    var card = el('div', 'konten-card');
+    var h = el('h3');
+    h.appendChild(buatIkonFolderSvg());
+    h.appendChild(document.createTextNode('Bank Konten & Program Video Dibayar'));
+    card.appendChild(h);
+
+    var row = el('div', 'tarif-row');
+    if (k.hargaVideoBiasa !== undefined) {
+      row.appendChild(el('span', 'tarif-pill', 'Video Biasa: ' + rupiah(k.hargaVideoBiasa)));
+    }
+    if (k.hargaVideoPro !== undefined) {
+      row.appendChild(el('span', 'tarif-pill', 'Talking Head / Kompleks: ' + rupiah(k.hargaVideoPro)));
+    }
+    if (k.kuotaMinggu !== undefined) {
+      row.appendChild(el('span', 'tarif-pill meta',
+        Number(k.kuotaMinggu) > 0 ? ('Kuota: maks. ' + k.kuotaMinggu + '/minggu') : 'Kuota: tanpa batas'));
+    }
+    if (k.minCair !== undefined) {
+      row.appendChild(el('span', 'tarif-pill meta',
+        Number(k.minCair) > 0 ? ('Min. cair: ' + rupiah(k.minCair)) : 'Min. cair: bebas'));
+    }
+    if (row.childNodes.length) card.appendChild(row);
+
+    if (k.aktif === false) {
+      var paused = el('div', 'banner warn', 'Program setor konten video sedang dijeda sementara oleh admin. Folder Bank Konten tetap dapat digunakan sebagai referensi promosi.');
+      paused.style.marginBottom = '10px';
+      card.appendChild(paused);
+    }
+
+    if (k.infoKonten) {
+      card.appendChild(el('p', 'aturan-teks', k.infoKonten));
+    }
+
+    var aksi = el('div', 'konten-aksi');
+    if (amanHttps(link)) {
+      var aDrive = el('a', 'btn primary', 'Buka Bank Konten Drive');
+      aDrive.href = link;
+      aDrive.target = '_blank';
+      aDrive.rel = 'noopener noreferrer';
+      aksi.appendChild(aDrive);
+
+      var bSalinDrive = el('button', 'btn sekunder', 'Salin link Drive');
+      bSalinDrive.type = 'button';
+      bSalinDrive.addEventListener('click', function () {
+        salinTeks(link, bSalinDrive, 'Link Drive disalin!');
+      });
+      aksi.appendChild(bSalinDrive);
+    } else {
+      card.appendChild(el('p', 'bantu', 'Link folder Google Drive Bank Konten belum diatur oleh admin.'));
+    }
+
+    var waNum = String(nomorWaAdmin || '').replace(/\D/g, '');
+    if (waNum) {
+      var teksWa = 'Halo Admin AURUM, saya partner ' +
+        ((profilObj && profilObj.nama) ? (profilObj.nama + ' (' + profilObj.id + ')') : 'baru') +
+        ' ingin bertanya / konfirmasi setor konten video promosi.\n' +
+        'Jenis konten: Video Biasa / Video Talking Head\nLink konten: ';
+      var aWa = el('a', 'btn wa', 'Konfirmasi / setor via WA');
+      aWa.href = 'https://wa.me/' + waNum + '?text=' + encodeURIComponent(teksWa);
+      aWa.target = '_blank';
+      aWa.rel = 'noopener noreferrer';
+      aksi.appendChild(aWa);
+    }
+
+    if (aksi.childNodes.length) card.appendChild(aksi);
+    parent.appendChild(card);
+  }
+
+  /* ---------- Validasi & Kirim Form Daftar Afiliator ---------- */
+
+  function tandaiErrField(kunci, pesan) {
+    var wrap = $('wrap' + kunci);
+    var err = $('err' + kunci);
+    if (wrap) wrap.classList.add('has-error');
+    if (err) {
+      err.textContent = pesan;
+      err.hidden = false;
+    }
+  }
+
+  function bersihErrField(kunci) {
+    var wrap = $('wrap' + kunci);
+    var err = $('err' + kunci);
+    if (wrap) wrap.classList.remove('has-error');
+    if (err) {
+      err.textContent = '';
+      err.hidden = true;
+    }
+  }
+
+  function bersihSemuaErrDaftar() {
+    $('daftarBannerErr').hidden = true;
+    ['DaftarNama', 'DaftarWa', 'DaftarBank', 'DaftarBankLain', 'DaftarNoRek', 'DaftarAtasNama'].forEach(bersihErrField);
+  }
+
+  function kirimDaftar() {
+    bersihSemuaErrDaftar();
+
+    var nama = $('fDaftarNama').value.trim();
+    var wa = $('fDaftarWa').value.trim();
+    var bank = $('fDaftarBank').value.trim();
+    var bankLain = $('fDaftarBankLain').value.trim();
+    var noRek = $('fDaftarNoRek').value.trim();
+    var atasNama = $('fDaftarAtasNama').value.trim();
+
+    var pertama = null;
+    if (!nama) {
+      tandaiErrField('DaftarNama', 'Nama lengkap atau panggilan wajib diisi.');
+      pertama = pertama || $('fDaftarNama');
+    }
+    var digitWa = wa.replace(/\D/g, '');
+    if (!wa) {
+      tandaiErrField('DaftarWa', 'Nomor WhatsApp wajib diisi.');
+      pertama = pertama || $('fDaftarWa');
+    } else if (digitWa.length < 9 || digitWa.length > 15) {
+      tandaiErrField('DaftarWa', 'Nomor WhatsApp tidak valid. Contoh: 081234567890');
+      pertama = pertama || $('fDaftarWa');
+    }
+
+    if (noRek && !bank) {
+      tandaiErrField('DaftarBank', 'Pilih Bank / E-Wallet terlebih dahulu.');
+      pertama = pertama || $('fDaftarBank');
+    }
+    if (bank === 'Lainnya' && noRek && !bankLain) {
+      tandaiErrField('DaftarBankLain', 'Tuliskan nama Bank / E-Wallet lainnya.');
+      pertama = pertama || $('fDaftarBankLain');
+    }
+    if (bank && !noRek) {
+      tandaiErrField('DaftarNoRek', 'Isi nomor rekening / e-wallet atau kosongkan pilihan Bank.');
+      pertama = pertama || $('fDaftarNoRek');
+    }
+
+    if (pertama) {
+      pertama.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+
+    var payload = {
+      nama: nama,
+      whatsapp: wa,
+      bank: bank,
+      bankLainnya: bankLain,
+      noRekening: noRek,
+      atasNama: atasNama,
+      _jebakan: $('fDaftarJebakan').value,
+      _detik: Math.round((Date.now() - (waktuBukaDaftar || Date.now())) / 1000),
+      _id: ID_VISITOR
+    };
+
+    var btn = $('btnKirimDaftar');
+    btn.disabled = true;
+    btn.textContent = 'Mendaftarkan...';
+
+    function pulih() {
+      btn.disabled = false;
+      btn.textContent = 'Daftar & dapatkan link referral';
+    }
+
+    apiPost('daftarAfiliatorMandiri', { data: payload }, function (res) {
+      pulih();
+      if (!res || !res.ok) {
+        $('daftarBannerErr').textContent = (res && res.pesan) || 'Pendaftaran belum berhasil. Coba lagi.';
+        $('daftarBannerErr').hidden = false;
+        $('daftarBannerErr').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      kodeDariSukses = res.kode || '';
+      $('suksesAfilId').textContent = 'ID: ' + (res.id || '-') + ' \u00B7 Kode: ' + (res.kode || '-');
+      $('suksesAfilLink').textContent = res.link || '';
+      $('suksesAfilPromo').value = res.teksPromosi || '';
+
+      renderKontenInfoCard(
+        $('suksesKontenBox'),
+        res.konten || (config && config.konten) || null,
+        res.linkBankKonten || '',
+        res.nomorWaAdmin || '',
+        { id: res.id || '', nama: res.nama || nama }
+      );
+
+      resetFormDaftar();
+      tampilView('viewSuksesDaftar');
+    }, function () {
+      pulih();
+      $('daftarBannerErr').textContent = 'Gagal terhubung ke server. Periksa koneksi lalu coba lagi.';
+      $('daftarBannerErr').hidden = false;
+    });
+  }
+
+  function resetFormDaftar() {
+    $('fDaftarNama').value = '';
+    $('fDaftarWa').value = '';
+    $('fDaftarBank').value = '';
+    $('fDaftarBankLain').value = '';
+    $('fDaftarNoRek').value = '';
+    $('fDaftarAtasNama').value = '';
+    $('fDaftarJebakan').value = '';
+    syncBankLainnya();
+    bersihSemuaErrDaftar();
+    waktuBukaDaftar = Date.now();
+  }
+
+  /* ---------- Cek Komisi, Saldo Konten & Form Setor Mandiri ---------- */
+
+  function kirimCek(pakaiKredensialMemori) {
+    $('cekBannerErr').hidden = true;
+
+    var kode = pakaiKredensialMemori && kredensialCek
+      ? kredensialCek.kodeAtauId
+      : $('fCekKode').value.trim();
+    var tail = pakaiKredensialMemori && kredensialCek
+      ? kredensialCek.last4Wa
+      : $('fCekWa4').value.replace(/\D/g, '');
+
+    if (!kode) {
+      $('cekBannerErr').textContent = 'Masukkan Kode Referral atau ID Partner kamu.';
+      $('cekBannerErr').hidden = false;
+      return;
+    }
+    if (tail.length !== 4) {
+      $('cekBannerErr').textContent = 'Masukkan tepat 4 digit terakhir nomor WhatsApp yang terdaftar.';
+      $('cekBannerErr').hidden = false;
+      return;
+    }
+
+    var btn = $('btnKirimCek');
+    if (!pakaiKredensialMemori) {
+      btn.disabled = true;
+      btn.textContent = 'Memeriksa...';
+    }
+
+    function pulih() {
+      btn.disabled = false;
+      btn.textContent = 'Tampilkan statistik & saldo';
+    }
+
+    apiPost('cekKomisiAfiliator', { kodeAtauId: kode, last4Wa: tail, idVisitor: ID_VISITOR }, function (res) {
+      pulih();
+      if (!res || !res.ok) {
+        if (!pakaiKredensialMemori) {
+          $('cekBannerErr').textContent = (res && res.pesan) || 'Data tidak cocok.';
+          $('cekBannerErr').hidden = false;
+        } else {
+          toast((res && res.pesan) || 'Gagal memuat ulang data.');
+        }
+        return;
+      }
+
+      kredensialCek = { kodeAtauId: kode, last4Wa: tail };
+      dataHasilCek = res;
+      pesanSetorSukses = '';
+      $('panelCekLogin').hidden = true;
+      renderHasilCek();
+      $('hasilCekBox').hidden = false;
+      animasi($('hasilCekBox'));
+    }, function () {
+      pulih();
+      if (!pakaiKredensialMemori) {
+        $('cekBannerErr').textContent = 'Gagal terhubung ke server. Periksa koneksi lalu coba lagi.';
+        $('cekBannerErr').hidden = false;
+      } else {
+        toast('Gagal memuat ulang data.');
+      }
+    });
+  }
+
+  function renderLinkCatatan(parent, raw) {
+    var teks = String(raw || '').trim();
+    if (!teks) return;
+    var m = teks.match(/^(https:\/\/\S+)(?:\s+[\u2014\-]\s+(.*))?$/i);
+    if (m && amanHttps(m[1])) {
+      var a = el('a', 'list-link', 'Buka link \u2197');
+      a.href = m[1];
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      parent.appendChild(a);
+      if (m[2]) parent.appendChild(document.createTextNode(' \u2014 ' + m[2]));
+      return;
+    }
+    if (amanHttps(teks)) {
+      var aOnly = el('a', 'list-link', 'Buka link \u2197');
+      aOnly.href = teks;
+      aOnly.target = '_blank';
+      aOnly.rel = 'noopener noreferrer';
+      parent.appendChild(aOnly);
+      return;
+    }
+    parent.appendChild(document.createTextNode(teks));
+  }
+
+  function renderHasilCek() {
+    var box = $('hasilCekBox');
+    box.textContent = '';
+    var res = dataHasilCek;
+    if (!res) return;
+
+    var p = res.profil || {};
+    var r = res.ringkasan || {};
+    var k = res.konten || {};
+    var minCair = Number(k.minCair) || 0;
+    var kuotaMinggu = Number(k.kuotaMinggu) || 0;
+    var terpakai = Number(r.kuotaTerpakaiMingguIni) || 0;
+    var sisaKuota = kuotaMinggu > 0 ? Math.max(0, kuotaMinggu - terpakai) : null;
+
+    // 1. Profil & Link Referral
+    var pPanel = el('div', 'panel');
+    var pCard = el('div', 'profil-card');
+    var pTop = el('div', 'profil-top');
+    var pKiri = el('div');
+    pKiri.appendChild(el('div', 'profil-nama', p.nama || '-'));
+    pTop.appendChild(pKiri);
+    pTop.appendChild(el('span', 'st-pill st-' + slugKelas(p.status || 'aktif'), p.status || 'Aktif'));
+    pCard.appendChild(pTop);
+
+    var pMeta = el('div', 'profil-meta');
+    var m1 = el('span');
+    m1.appendChild(document.createTextNode('ID: '));
+    m1.appendChild(el('b', '', (p.id || '-') + ' \u00B7 Kode: ' + (p.kode || '-')));
+    pMeta.appendChild(m1);
+    var m2 = el('span');
+    m2.appendChild(document.createTextNode('Rekening pencairan: '));
+    m2.appendChild(el('b', '', p.rekening || '-'));
+    pMeta.appendChild(m2);
+    pCard.appendChild(pMeta);
+
+    var pAksi = el('div', 'profil-aksi');
+    var btnMuatUlang = el('button', 'btn sekunder kecil', 'Muat ulang');
+    btnMuatUlang.type = 'button';
+    btnMuatUlang.addEventListener('click', function () {
+      toast('Memuat ulang data...');
+      kirimCek(true);
+    });
+    var btnGantiAkun = el('button', 'btn sekunder kecil', 'Ganti akun');
+    btnGantiAkun.type = 'button';
+    btnGantiAkun.addEventListener('click', function () {
+      kredensialCek = null;
+      dataHasilCek = null;
+      pesanSetorSukses = '';
+      $('hasilCekBox').textContent = '';
+      $('hasilCekBox').hidden = true;
+      $('fCekWa4').value = '';
+      $('panelCekLogin').hidden = false;
+      animasi($('panelCekLogin'));
+    });
+    pAksi.appendChild(btnMuatUlang);
+    pAksi.appendChild(btnGantiAkun);
+    pCard.appendChild(pAksi);
+    pPanel.appendChild(pCard);
+
+    // Link & Teks Promosi
+    var cLink = el('div', 'copy-card');
+    cLink.appendChild(el('div', 'lbl', 'Link Referral Kamu'));
+    cLink.appendChild(el('code', '', p.link || ''));
+    var bSL = el('button', 'btn primary', 'Salin link referral');
+    bSL.type = 'button';
+    bSL.addEventListener('click', function () { salinTeks(p.link || '', bSL, 'Link disalin!'); });
+    cLink.appendChild(bSL);
+    pPanel.appendChild(cLink);
+
+    var cPromo = el('div', 'copy-card');
+    cPromo.style.marginBottom = '0';
+    cPromo.appendChild(el('div', 'lbl', 'Template Teks Promosi'));
+    var taP = el('textarea');
+    taP.readOnly = true;
+    taP.value = p.teksPromosi || '';
+    cPromo.appendChild(taP);
+    var bSP = el('button', 'btn sekunder', 'Salin teks promosi');
+    bSP.type = 'button';
+    bSP.addEventListener('click', function () { salinTeks(p.teksPromosi || '', bSP, 'Teks promosi disalin!'); });
+    cPromo.appendChild(bSP);
+    pPanel.appendChild(cPromo);
+    box.appendChild(pPanel);
+
+    // 2. Ringkasan Statistik & Saldo
+    var sPanel = el('div', 'panel');
+    sPanel.appendChild(el('h3', '', 'Ringkasan Komisi & Saldo'));
+    sPanel.appendChild(el('p', 'sub', 'Saldo konten baru masuk ke Total Siap Cair setelah setoran diperiksa dan disetujui admin.'));
+
+    var g1 = el('div', 'stats-grid');
+    [
+      ['Klik Link', String(r.klik || 0)],
+      ['Prospek', String(r.prospek || 0)],
+      ['Proyek Deal', String(r.deal || 0)]
+    ].forEach(function (st) {
+      var sc = el('div', 'stat-card');
+      sc.appendChild(el('div', 'stat-val', st[1]));
+      sc.appendChild(el('div', 'stat-lbl', st[0]));
+      g1.appendChild(sc);
+    });
+    sPanel.appendChild(g1);
+
+    var g2 = el('div', 'stats-grid dua');
+    [
+      ['Komisi Belum Dibayar', rupiah(r.komisiBelum || 0)],
+      ['Komisi Sudah Dibayar', rupiah(r.komisiLunas || 0)],
+      ['Konten Menunggu Review', rupiah(r.saldoKontenMenunggu || 0)],
+      ['Saldo Konten Belum Dibayar', rupiah(r.saldoKontenBelum || 0)]
+    ].forEach(function (st) {
+      var sc = el('div', 'stat-card');
+      sc.appendChild(el('div', 'stat-val', st[1]));
+      sc.appendChild(el('div', 'stat-lbl', st[0]));
+      g2.appendChild(sc);
+    });
+    sPanel.appendChild(g2);
+
+    var gTotal = el('div', 'stats-grid dua');
+    var cLunasK = el('div', 'stat-card');
+    cLunasK.style.gridColumn = '1 / -1';
+    cLunasK.appendChild(el('div', 'stat-val', rupiah(r.saldoKontenLunas || 0)));
+    cLunasK.appendChild(el('div', 'stat-lbl', 'Saldo Konten Sudah Dibayar (Total Cair)'));
+    gTotal.appendChild(cLunasK);
+
+    var cSiap = el('div', 'stat-card sorot');
+    cSiap.appendChild(el('div', 'stat-lbl', 'Total Saldo Siap Cair (Komisi Proyek + Konten Disetujui)'));
+    cSiap.appendChild(el('div', 'stat-val', rupiah(r.totalSiapCair || 0)));
+    var saldoKBelum = Number(r.saldoKontenBelum) || 0;
+    if (minCair > 0) {
+      var noteTeks = saldoKBelum >= minCair
+        ? 'Saldo konten sudah memenuhi minimal pencairan (' + rupiah(minCair) + ').'
+        : ('Minimal pencairan saldo konten: ' + rupiah(minCair) + ' (kurang ' + rupiah(minCair - saldoKBelum) + ').');
+      cSiap.appendChild(el('div', 'stat-note', noteTeks));
+    }
+    gTotal.appendChild(cSiap);
+    sPanel.appendChild(gTotal);
+    box.appendChild(sPanel);
+
+    // 3. Bank Konten Google Drive & Aturan Wajib
+    var kWrap = el('div');
+    renderKontenInfoCard(kWrap, k, k.linkBankKonten || '', res.nomorWaAdmin || '', p);
+    if (kWrap.childNodes.length) {
+      var kPanel = el('div', 'panel');
+      kPanel.style.padding = '16px';
+      while (kWrap.firstChild) kPanel.appendChild(kWrap.firstChild);
+      var kCardInner = kPanel.querySelector('.konten-card');
+      if (kCardInner) kCardInner.style.marginBottom = '0';
+      box.appendChild(kPanel);
+    }
+
+    // 4. Form Setor Konten Video Mandiri
+    var fPanel = el('div', 'panel');
+    fPanel.appendChild(el('h3', '', 'Setor Konten Video Mandiri'));
+
+    if (pesanSetorSukses) {
+      fPanel.appendChild(el('div', 'banner ok', pesanSetorSukses));
+    }
+
+    if (String(p.status || '').toLowerCase() !== 'aktif') {
+      fPanel.appendChild(el('div', 'banner warn', 'Akun afiliator kamu sedang nonaktif. Hubungi admin jika ingin mengajukan setoran konten baru.'));
+    } else if (!k.aktif) {
+      fPanel.appendChild(el('div', 'banner warn', 'Program setor konten video sedang dijeda sementara oleh admin.'));
+    } else {
+      var infoKuota = kuotaMinggu > 0
+        ? ('Kuota setor minggu ini: ' + terpakai + ' / ' + kuotaMinggu + ' konten (sisa ' + sisaKuota + '). Status awal otomatis "Menunggu review".')
+        : 'Tidak ada batas kuota mingguan. Status awal otomatis "Menunggu review".';
+      fPanel.appendChild(el('p', 'sub', infoKuota));
+
+      if (kuotaMinggu > 0 && sisaKuota === 0) {
+        fPanel.appendChild(el('div', 'banner warn', 'Batas kuota mingguan (' + kuotaMinggu + ' konten) sudah tercapai. Silakan kirim lagi minggu depan.'));
+      }
+
+      var errSetor = el('div', 'banner');
+      errSetor.hidden = true;
+      fPanel.appendChild(errSetor);
+
+      var gSetor = el('div', 'grid2');
+
+      var fJenis = el('div', 'field');
+      var lJenis = el('label', 'lab', 'Jenis Konten');
+      lJenis.htmlFor = 'fSetorJenis';
+      var selJenis = el('select');
+      selJenis.id = 'fSetorJenis';
+      [
+        ['Video Biasa', 'Video Biasa (' + rupiah(k.hargaVideoBiasa) + ')'],
+        ['Video Talking Head / Kompleks', 'Talking Head / Kompleks (' + rupiah(k.hargaVideoPro) + ')']
+      ].forEach(function (opt) {
+        var o = el('option', '', opt[1]);
+        o.value = opt[0];
+        selJenis.appendChild(o);
+      });
+      fJenis.appendChild(lJenis);
+      fJenis.appendChild(selJenis);
+
+      var fJml = el('div', 'field');
+      var lJml = el('label', 'lab', 'Jumlah Video');
+      lJml.htmlFor = 'fSetorJumlah';
+      var inJml = el('input');
+      inJml.type = 'number';
+      inJml.id = 'fSetorJumlah';
+      inJml.min = '1';
+      inJml.max = String(kuotaMinggu > 0 ? Math.max(1, sisaKuota) : 20);
+      inJml.value = '1';
+      inJml.inputMode = 'numeric';
+      fJml.appendChild(lJml);
+      fJml.appendChild(inJml);
+
+      gSetor.appendChild(fJenis);
+      gSetor.appendChild(fJml);
+      fPanel.appendChild(gSetor);
+
+      var estBar = el('div', 'estimasi-bar');
+      function updateEstimasiSetor() {
+        var j = Math.max(1, Math.min(20, parseInt(inJml.value || '1', 10) || 1));
+        var tarif = selJenis.value === 'Video Talking Head / Kompleks'
+          ? (Number(k.hargaVideoPro) || 0)
+          : (Number(k.hargaVideoBiasa) || 0);
+        estBar.textContent = 'Estimasi saldo otomatis: ' + j + ' \u00D7 ' + rupiah(tarif) + ' = ' + rupiah(j * tarif) + ' (dihitung ulang di server & masuk saldo setelah disetujui).';
+      }
+      selJenis.addEventListener('change', updateEstimasiSetor);
+      inJml.addEventListener('input', updateEstimasiSetor);
+      updateEstimasiSetor();
+      fPanel.appendChild(estBar);
+
+      var fLink = el('div', 'field');
+      var lLink = el('label', 'lab', 'Link Video Konten ');
+      lLink.htmlFor = 'fSetorLink';
+      lLink.appendChild(el('span', 'req', '*'));
+      var inLink = el('input');
+      inLink.type = 'url';
+      inLink.id = 'fSetorLink';
+      inLink.inputMode = 'url';
+      inLink.maxLength = 500;
+      inLink.placeholder = 'https://drive.google.com/... atau link TikTok/IG';
+      fLink.appendChild(lLink);
+      fLink.appendChild(el('p', 'bantu', 'Wajib diawali https:// dan pastikan akses link dapat dibuka oleh admin.'));
+      fLink.appendChild(inLink);
+      fPanel.appendChild(fLink);
+
+      var fCat = el('div', 'field');
+      var lCat = el('label', 'lab', 'Catatan singkat (opsional)');
+      lCat.htmlFor = 'fSetorCatatan';
+      var inCat = el('input');
+      inCat.type = 'text';
+      inCat.id = 'fSetorCatatan';
+      inCat.maxLength = 220;
+      inCat.placeholder = 'Contoh: Video promosi kasir UMKM, durasi 25 detik';
+      fCat.appendChild(lCat);
+      fCat.appendChild(inCat);
+      fPanel.appendChild(fCat);
+
+      var lblSetuju = el('label', 'check-wrap');
+      var cbSetuju = document.createElement('input');
+      cbSetuju.type = 'checkbox';
+      lblSetuju.appendChild(cbSetuju);
+      lblSetuju.appendChild(document.createTextNode('Saya menyatakan konten ini original, tanpa watermark, dan menyetujui konten yang disetujui & dibayar menjadi hak milik penuh AURUM.'));
+      fPanel.appendChild(lblSetuju);
+
+      var jebSetorWrap = el('div', 'jebakan');
+      jebSetorWrap.setAttribute('aria-hidden', 'true');
+      var jebSetor = document.createElement('input');
+      jebSetor.type = 'text';
+      jebSetor.tabIndex = -1;
+      jebSetor.autocomplete = 'off';
+      jebSetorWrap.appendChild(jebSetor);
+      fPanel.appendChild(jebSetorWrap);
+
+      var btnSetor = el('button', 'btn primary', 'Kirim setoran konten');
+      btnSetor.type = 'button';
+      if (kuotaMinggu > 0 && sisaKuota === 0) btnSetor.disabled = true;
+
+      btnSetor.addEventListener('click', function () {
+        errSetor.hidden = true;
+        var linkVal = inLink.value.trim();
+        var jmlVal = parseInt(inJml.value || '1', 10);
+
+        if (isNaN(jmlVal) || jmlVal < 1 || jmlVal > 20) {
+          errSetor.textContent = 'Jumlah konten harus berupa angka 1 sampai 20.';
+          errSetor.hidden = false;
+          return;
+        }
+        if (kuotaMinggu > 0 && jmlVal > sisaKuota) {
+          errSetor.textContent = 'Jumlah melebihi sisa kuota mingguan kamu (' + sisaKuota + ' konten).';
+          errSetor.hidden = false;
+          return;
+        }
+        if (!amanHttps(linkVal)) {
+          errSetor.textContent = 'Link konten wajib diawali https:// dan tanpa spasi.';
+          errSetor.hidden = false;
+          inLink.focus();
+          return;
+        }
+        if (!cbSetuju.checked) {
+          errSetor.textContent = 'Centang pernyataan orisinalitas dan hak milik konten terlebih dahulu.';
+          errSetor.hidden = false;
+          return;
+        }
+
+        btnSetor.disabled = true;
+        btnSetor.textContent = 'Mengirim setoran...';
+
+        apiPost('ajukanSetoranKonten', {
+          data: {
+            kodeAtauId: kredensialCek.kodeAtauId,
+            last4Wa: kredensialCek.last4Wa,
+            jenisKonten: selJenis.value,
+            jumlah: jmlVal,
+            link: linkVal,
+            catatan: inCat.value.trim(),
+            _jebakan: jebSetor.value
+          }
+        }, function (resSetor) {
+          if (!resSetor || !resSetor.ok) {
+            btnSetor.disabled = false;
+            btnSetor.textContent = 'Kirim setoran konten';
+            errSetor.textContent = (resSetor && resSetor.pesan) || 'Setoran belum berhasil dikirim. Coba lagi.';
+            errSetor.hidden = false;
+            return;
+          }
+
+          dataHasilCek.ringkasan.saldoKontenMenunggu = (Number(dataHasilCek.ringkasan.saldoKontenMenunggu) || 0) + (Number(resSetor.nominal) || 0);
+          dataHasilCek.ringkasan.kuotaTerpakaiMingguIni = Number(resSetor.kuotaTerpakaiMingguIni) || (terpakai + jmlVal);
+          if (!Array.isArray(dataHasilCek.riwayatKonten)) dataHasilCek.riwayatKonten = [];
+          if (resSetor.item) dataHasilCek.riwayatKonten.unshift(resSetor.item);
+
+          pesanSetorSukses = 'Setoran ' + (resSetor.id || '') + ' berhasil dikirim dengan status Menunggu review (estimasi ' + rupiah(resSetor.nominal || 0) + ').';
+          toast('Setoran konten berhasil dikirim!');
+          renderHasilCek();
+        }, function () {
+          btnSetor.disabled = false;
+          btnSetor.textContent = 'Kirim setoran konten';
+          errSetor.textContent = 'Gagal terhubung ke server. Periksa koneksi lalu coba lagi.';
+          errSetor.hidden = false;
+        });
+      });
+
+      fPanel.appendChild(btnSetor);
+    }
+    box.appendChild(fPanel);
+
+    // 5. Riwayat Setoran Konten
+    var rkPanel = el('div', 'panel');
+    rkPanel.appendChild(el('h3', '', 'Riwayat Setoran Konten'));
+    var listKonten = res.riwayatKonten || [];
+    if (!listKonten.length) {
+      rkPanel.appendChild(el('div', 'kosong', 'Belum ada setoran konten yang tercatat.'));
+    } else {
+      listKonten.forEach(function (it) {
+        var card = el('div', 'list-item');
+        var top = el('div', 'list-top');
+        top.appendChild(el('span', 'list-id', it.id + ' \u00B7 ' + it.jenisKonten + ' \u00D7 ' + it.jumlah));
+
+        var bWrap = el('div', 'list-badges');
+        bWrap.appendChild(el('span', 'st-pill st-' + slugKelas(it.status), it.status));
+        if (it.status === 'Disetujui') {
+          bWrap.appendChild(el('span', 'st-pill st-' + slugKelas(it.statusBayar || 'Belum dibayar'), it.statusBayar || 'Belum dibayar'));
+        }
+        top.appendChild(bWrap);
+        card.appendChild(top);
+
+        var meta = el('div', 'list-meta');
+        meta.appendChild(document.createTextNode('Nominal: '));
+        meta.appendChild(el('b', '', rupiah(it.nominal || 0)));
+        if (it.modeHitung === 'Manual') meta.appendChild(document.createTextNode(' (Manual)'));
+        meta.appendChild(document.createTextNode(' \u00B7 ' + (it.waktu || '')));
+        card.appendChild(meta);
+
+        if (it.linkCatatan) {
+          var metaLink = el('div', 'list-meta');
+          metaLink.style.marginTop = '4px';
+          renderLinkCatatan(metaLink, it.linkCatatan);
+          card.appendChild(metaLink);
+        }
+        rkPanel.appendChild(card);
+      });
+    }
+    box.appendChild(rkPanel);
+
+    // 6. Riwayat Prospek & Komisi Proyek
+    var rpPanel = el('div', 'panel');
+    rpPanel.appendChild(el('h3', '', 'Riwayat Prospek & Komisi Proyek'));
+    var listProspek = res.riwayat || [];
+    if (!listProspek.length) {
+      rpPanel.appendChild(el('div', 'kosong', 'Belum ada calon klien yang masuk dari link referral kamu.'));
+    } else {
+      listProspek.forEach(function (it) {
+        var card = el('div', 'list-item');
+        var top = el('div', 'list-top');
+        top.appendChild(el('span', 'list-id', it.id + ' \u00B7 ' + it.layanan));
+
+        var bWrap = el('div', 'list-badges');
+        bWrap.appendChild(el('span', 'st-pill st-' + slugKelas(it.status), it.status));
+        if (it.status === 'Deal') {
+          bWrap.appendChild(el('span', 'st-pill st-' + slugKelas(it.statusKomisi || 'Belum dibayar'), it.statusKomisi || 'Belum dibayar'));
+        }
+        top.appendChild(bWrap);
+        card.appendChild(top);
+
+        var meta = el('div', 'list-meta');
+        meta.appendChild(document.createTextNode('Klien: '));
+        meta.appendChild(el('b', '', it.klien || '-'));
+        meta.appendChild(document.createTextNode(' \u00B7 ' + (it.waktu || '')));
+        card.appendChild(meta);
+
+        if (it.status === 'Deal') {
+          var metaKom = el('div', 'list-meta');
+          metaKom.style.marginTop = '4px';
+          metaKom.appendChild(document.createTextNode('Nilai Deal: ' + rupiah(it.nilaiDeal || 0) + ' \u00B7 Komisi (' + (it.persen || 0) + '%): '));
+          metaKom.appendChild(el('b', '', rupiah(it.komisi || 0)));
+          card.appendChild(metaKom);
+        }
+        rpPanel.appendChild(card);
+      });
+    }
+    box.appendChild(rpPanel);
+  }
+
+  /* ---------- Event Listeners ---------- */
+
+  $('tabBtnDaftar').addEventListener('click', function () { pilihTab('daftar'); });
+  $('tabBtnCek').addEventListener('click', function () { pilihTab('cek'); });
+  $('btnUlang').addEventListener('click', muat);
+
+  $('fDaftarBank').addEventListener('change', function () {
+    bersihErrField('DaftarBank');
+    syncBankLainnya();
+  });
+  [
+    ['fDaftarNama', 'DaftarNama'],
+    ['fDaftarWa', 'DaftarWa'],
+    ['fDaftarBankLain', 'DaftarBankLain'],
+    ['fDaftarNoRek', 'DaftarNoRek'],
+    ['fDaftarAtasNama', 'DaftarAtasNama']
+  ].forEach(function (pair) {
+    $(pair[0]).addEventListener('input', function () { bersihErrField(pair[1]); });
+  });
+
+  $('btnKirimDaftar').addEventListener('click', kirimDaftar);
+
+  $('btnSalinLinkDaftar').addEventListener('click', function () {
+    salinTeks($('suksesAfilLink').textContent || '', $('btnSalinLinkDaftar'), 'Link referral tersalin!');
+  });
+  $('btnSalinPromoDaftar').addEventListener('click', function () {
+    salinTeks($('suksesAfilPromo').value || '', $('btnSalinPromoDaftar'), 'Teks promosi tersalin!');
+  });
+  $('btnKeCekDariSukses').addEventListener('click', function () {
+    if (kodeDariSukses) $('fCekKode').value = kodeDariSukses;
+    $('fCekWa4').value = '';
+    $('cekBannerErr').hidden = true;
+    tampilView('viewPortal');
+    pilihTab('cek');
+  });
+  $('btnDaftarLagi').addEventListener('click', function () {
+    tampilView('viewPortal');
+    pilihTab('daftar');
+  });
+
+  $('btnKirimCek').addEventListener('click', function () { kirimCek(false); });
+  $('fCekKode').addEventListener('keydown', function (e) { if (e.key === 'Enter') kirimCek(false); });
+  $('fCekWa4').addEventListener('keydown', function (e) { if (e.key === 'Enter') kirimCek(false); });
+  $('fCekWa4').addEventListener('input', function () {
+    $('fCekWa4').value = $('fCekWa4').value.replace(/\D/g, '').slice(0, 4);
+  });
+
+  muat();
+})();
+</script>
+</body>
+</html>
