@@ -141,6 +141,37 @@
   }
   .contoh:hover { background: var(--lime-soft); }
 
+  /* Kartu tunggal Katalog Produk & Contoh Hasil (Opsi A + Opsi 1) */
+  .katalog-card {
+    display: flex; align-items: center; gap: 14px;
+    margin-top: 12px; padding: 14px 16px;
+    background: #fafcf8; border: 1.5px dashed #bdd7aa; border-radius: 18px;
+    color: var(--green); text-decoration: none; min-width: 0;
+    transition: border-color .15s, background .15s, transform .15s;
+  }
+  .katalog-card:hover, .katalog-card:focus-visible {
+    outline: none;
+    border-style: solid;
+    border-color: var(--green);
+    background: var(--lime-soft);
+    transform: translateY(-1px);
+  }
+  .katalog-card .ikon {
+    flex: 0 0 44px; width: 44px; height: 44px; border-radius: 13px;
+    background: var(--lime-soft); color: var(--green);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .katalog-card:hover .ikon { background: var(--lime); }
+  .katalog-card svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .katalog-isi { min-width: 0; flex: 1 1 auto; }
+  .katalog-judul { font-weight: 800; font-size: 15px; line-height: 1.3; color: var(--green); }
+  .katalog-desc { font-size: 12.8px; color: var(--muted); margin-top: 2px; }
+  .katalog-panah {
+    margin-left: auto; color: var(--green); flex: 0 0 auto;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .katalog-card .katalog-panah svg { width: 18px; height: 18px; stroke-width: 2.2; }
+
   /* Tautan cek status request klien */
   .cek-status-bar {
     margin-top: 14px;
@@ -462,6 +493,8 @@
 
     <section class="pilihan" id="pilihan"></section>
 
+    <a class="katalog-card" id="kartuKatalog" target="_blank" rel="noopener noreferrer" hidden></a>
+
     <div class="cek-status-bar">
       <button type="button" class="btn-link-halus" id="btnBukaCekStatus">Sudah pernah kirim request? Cek status di sini</button>
     </div>
@@ -579,7 +612,7 @@
   var API_URL = (window.AURUM_CONFIG && typeof window.AURUM_CONFIG.API_URL === 'string')
     ? window.AURUM_CONFIG.API_URL.trim()
     : '';
-  var CFG_CACHE_KEY = 'aurum_cfg_cache_v7';
+  var CFG_CACHE_KEY = 'aurum_cfg_cache_v8';
   var CFG_CACHE_TTL = 600000; // 10 menit
   var VIEW_AKTIF = 'viewMuat';
 
@@ -755,6 +788,16 @@
       p3.setAttribute('d', 'm3 7 9 6 9-6');
       svg.appendChild(r2);
       svg.appendChild(p3);
+    } else if (jenis === 'katalog') {
+      [[3, 3], [14, 3], [3, 14], [14, 14]].forEach(function (xy) {
+        var boxI = document.createElementNS(ns, 'rect');
+        boxI.setAttribute('x', String(xy[0]));
+        boxI.setAttribute('y', String(xy[1]));
+        boxI.setAttribute('width', '7');
+        boxI.setAttribute('height', '7');
+        boxI.setAttribute('rx', '2');
+        svg.appendChild(boxI);
+      });
     } else {
       var p4 = document.createElementNS(ns, 'path');
       p4.setAttribute('d', 'M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-5A8.5 8.5 0 1 1 21 11.5z');
@@ -1083,17 +1126,40 @@
       b.appendChild(el('span', 'panah', '\u203A'));
       b.addEventListener('click', function () { bukaForm(c.k); });
       wrap.appendChild(b);
-
-      var linkContoh = c.k === 'webapp' ? config.linkContohWebapp : (c.k === 'undangan' ? config.linkContohUndangan : '');
-      if (amanHttps(linkContoh)) {
-        var a = el('a', 'contoh', 'Lihat contoh hasilnya \u2197');
-        a.href = linkContoh;
-        a.target = '_blank';
-        a.rel = 'noopener noreferrer';
-        wrap.appendChild(a);
-      }
       kotak.appendChild(wrap);
     });
+
+    // Satu kartu/tombol khusus Katalog Produk & Contoh Hasil (Opsi A + Opsi 1).
+    var kartuKatalog = $('kartuKatalog');
+    if (kartuKatalog) {
+      kartuKatalog.textContent = '';
+      if (amanHttps(config.linkProduk)) {
+        kartuKatalog.href = config.linkProduk;
+        var ikonKat = el('span', 'ikon');
+        ikonKat.appendChild(buatSvgIkon('katalog'));
+        var isiKat = el('span', 'katalog-isi');
+        isiKat.appendChild(el('div', 'katalog-judul', 'Lihat Katalog Produk & Contoh Hasil'));
+        isiKat.appendChild(el('div', 'katalog-desc', 'Cek produk siap pakai dan contoh hasil pengerjaan kami.'));
+        var panahKat = el('span', 'katalog-panah');
+        var nsKat = 'http://www.w3.org/2000/svg';
+        var svgArrow = document.createElementNS(nsKat, 'svg');
+        svgArrow.setAttribute('viewBox', '0 0 24 24');
+        svgArrow.setAttribute('width', '18');
+        svgArrow.setAttribute('height', '18');
+        var pathArrow = document.createElementNS(nsKat, 'path');
+        pathArrow.setAttribute('d', 'M7 17 17 7M8 7h9v9');
+        svgArrow.appendChild(pathArrow);
+        panahKat.appendChild(svgArrow);
+
+        kartuKatalog.appendChild(ikonKat);
+        kartuKatalog.appendChild(isiKat);
+        kartuKatalog.appendChild(panahKat);
+        kartuKatalog.hidden = false;
+      } else {
+        kartuKatalog.removeAttribute('href');
+        kartuKatalog.hidden = true;
+      }
+    }
 
     // Cara kerja
     var ol = $('daftarCara');
