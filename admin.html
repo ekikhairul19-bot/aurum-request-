@@ -3385,8 +3385,8 @@
     grid.appendChild(p1);
 
     var p2 = el('div', 'panel');
-    p2.appendChild(el('h2', '', 'Tautan Demo & Produk'));
-    p2.appendChild(el('p', 'ket', 'Link opsional yang ditampilkan di kartu layanan dan rekomendasi budget.'));
+    p2.appendChild(el('h2', '', 'Tautan Katalog & Produk'));
+    p2.appendChild(el('p', 'ket', 'Link katalog produk dan domain dasar referral. Awalan https:// ditambahkan otomatis saat disimpan jika belum ada.'));
 
     buatFieldPengaturan(
       p2,
@@ -3396,9 +3396,14 @@
       window.location.origin,
       'Contoh: https://request-aurum.vercel.app (membentuk link referral ?ref= dan portal /afiliasi).'
     );
-    buatFieldPengaturan(p2, 'LINK_CONTOH_WEBAPP', 'Link Contoh Custom Web App', 'text', 'https://...', 'Muncul sebagai tombol "Lihat contoh hasilnya" di kartu Web App.');
-    buatFieldPengaturan(p2, 'LINK_CONTOH_UNDANGAN', 'Link Contoh Undangan Digital', 'text', 'https://...', 'Muncul sebagai tombol "Lihat contoh hasilnya" di kartu Undangan.');
-    buatFieldPengaturan(p2, 'LINK_PRODUK', 'Link Produk Siap Pakai (Budget Terendah)', 'text', 'https://...', 'Ditampilkan otomatis saat klien memilih opsi budget paling bawah.');
+    buatFieldPengaturan(
+      p2,
+      'LINK_PRODUK',
+      'Link Katalog Produk & Contoh Hasil',
+      'text',
+      'katalog-produk-aurum.vercel.app',
+      'Boleh tempel tanpa https:// (otomatis ditambahkan saat disimpan). Dipakai untuk 1 tombol katalog di halaman utama dan saran opsi budget paling bawah.'
+    );
 
     grid.appendChild(p2);
     root.appendChild(grid);
