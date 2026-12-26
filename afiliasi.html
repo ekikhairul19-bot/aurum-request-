@@ -185,6 +185,22 @@
   .konten-aksi { display: flex; gap: 8px; flex-wrap: wrap; }
   .konten-aksi .btn { flex: 1 1 160px; height: 42px; font-size: 13.5px; margin-top: 0; }
 
+  /* Kartu Grup Komunitas Afiliator */
+  .grup-card {
+    background: var(--lime-soft); border: 1.5px solid #c9e1b7;
+    border-radius: 16px; padding: 15px; margin-bottom: 14px;
+    text-align: left;
+  }
+  .grup-card h3 {
+    margin: 0 0 6px; font-size: 15.5px; font-weight: 800; color: var(--green);
+    display: flex; align-items: center; gap: 7px; flex-wrap: wrap;
+  }
+  .grup-desc {
+    font-size: 13px; color: var(--text); margin: 0 0 12px; line-height: 1.5;
+  }
+  .grup-aksi { display: flex; gap: 8px; flex-wrap: wrap; }
+  .grup-aksi .btn { flex: 1 1 160px; height: 42px; font-size: 13.5px; margin-top: 0; }
+
   /* Form Inputs */
   .field { margin-bottom: 14px; min-width: 0; }
   .field label.lab { display: block; font-size: 13.5px; font-weight: 700; margin-bottom: 6px; }
@@ -560,6 +576,8 @@
         <button class="btn sekunder" id="btnSalinPromoDaftar" type="button">Salin teks promosi</button>
       </div>
 
+      <div id="suksesGrupBox"></div>
+
       <div id="suksesKontenBox"></div>
 
       <button class="btn primary" id="btnKeCekDariSukses" type="button" style="margin-top:6px">Buka tab Cek Komisi &amp; Setor Konten</button>
@@ -811,6 +829,36 @@
     return svg;
   }
 
+  /* ---------- Ikon SVG Vektor Murni untuk Kartu Grup Afiliator ---------- */
+
+  function buatIkonGrupSvg() {
+    var ns = 'http://www.w3.org/2000/svg';
+    var svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('width', '18');
+    svg.setAttribute('height', '18');
+    svg.setAttribute('fill', 'none');
+    svg.setAttribute('stroke', 'currentColor');
+    svg.setAttribute('stroke-width', '2');
+    svg.setAttribute('stroke-linecap', 'round');
+    svg.setAttribute('stroke-linejoin', 'round');
+    var p1 = document.createElementNS(ns, 'path');
+    p1.setAttribute('d', 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2');
+    var c1 = document.createElementNS(ns, 'circle');
+    c1.setAttribute('cx', '9');
+    c1.setAttribute('cy', '7');
+    c1.setAttribute('r', '4');
+    var p2 = document.createElementNS(ns, 'path');
+    p2.setAttribute('d', 'M22 21v-2a4 4 0 0 0-3-3.87');
+    var p3 = document.createElementNS(ns, 'path');
+    p3.setAttribute('d', 'M16 3.13a4 4 0 0 1 0 7.75');
+    svg.appendChild(p1);
+    svg.appendChild(c1);
+    svg.appendChild(p2);
+    svg.appendChild(p3);
+    return svg;
+  }
+
   function pasangLogo(cfg) {
     var logo = $('logo');
     var huruf = String(cfg.brand || 'A').trim().charAt(0).toUpperCase() || 'A';
@@ -937,9 +985,8 @@
     var tampilDariCache = false;
     if (cached) {
       terapkanConfig(cached);
-      waktuBukaDaftar = Date.now();
-      tampilView('viewPortal');
       pilihTab(tabAktif);
+      tampilView('viewPortal');
       tampilDariCache = true;
     } else {
       tampilView('viewMuat');
@@ -948,22 +995,55 @@
     apiGet('getFormConfig', {}, function (cfg) {
       if (!cfg || !cfg.ok) {
         if (!tampilDariCache) {
-          tampilErrorMuat((cfg && cfg.pesan) || 'Gagal memuat portal afiliasi.');
+          tampilErrorMuat((cfg && cfg.pesan) || 'Gagal memuat konfigurasi portal.');
         }
         return;
       }
       simpanCacheCfg(cfg);
       terapkanConfig(cfg);
       if (!tampilDariCache) {
-        waktuBukaDaftar = Date.now();
-        tampilView('viewPortal');
         pilihTab(tabAktif);
+        tampilView('viewPortal');
       }
     }, function () {
       if (!tampilDariCache) {
         tampilErrorMuat('Portal belum bisa dimuat. Periksa koneksi internet kamu lalu coba lagi.');
       }
     });
+  }
+
+  /* ---------- Kartu Grup Komunitas Afiliator (Sukses Daftar & Cek Komisi) ---------- */
+
+  function renderGrupAfiliatorCard(parent, linkGrup) {
+    parent.textContent = '';
+    var url = String(linkGrup || '').trim();
+    // Hanya tampilkan kartu bila server mengirim URL https:// yang valid (kosong/nonaktif otomatis tersembunyi).
+    if (!amanHttps(url)) return;
+
+    var card = el('div', 'grup-card');
+    var h = el('h3');
+    h.appendChild(buatIkonGrupSvg());
+    h.appendChild(document.createTextNode('Grup Komunitas Afiliator'));
+    card.appendChild(h);
+
+    card.appendChild(el('p', 'grup-desc', 'Masuk ke grup khusus partner & afiliator AURUM untuk info promo, materi konten terbaru, diskusi, dan pengumuman pencairan komisi.'));
+
+    var aksi = el('div', 'grup-aksi');
+    var aGrup = el('a', 'btn primary', 'Gabung Grup Afiliator');
+    aGrup.href = url;
+    aGrup.target = '_blank';
+    aGrup.rel = 'noopener noreferrer';
+    aksi.appendChild(aGrup);
+
+    var bSalinGrup = el('button', 'btn sekunder', 'Salin link grup');
+    bSalinGrup.type = 'button';
+    bSalinGrup.addEventListener('click', function () {
+      salinTeks(url, bSalinGrup, 'Link grup disalin!');
+    });
+    aksi.appendChild(bSalinGrup);
+
+    card.appendChild(aksi);
+    parent.appendChild(card);
   }
 
   /* ---------- Kartu Bank Konten (dipakai di Halaman Sukses & Tab Cek Komisi) ---------- */
@@ -1145,6 +1225,8 @@
       $('suksesAfilId').textContent = 'ID: ' + (res.id || '-') + ' \u00B7 Kode: ' + (res.kode || '-');
       $('suksesAfilLink').textContent = res.link || '';
       $('suksesAfilPromo').value = res.teksPromosi || '';
+
+      renderGrupAfiliatorCard($('suksesGrupBox'), res.linkGrupAfiliator || '');
 
       renderKontenInfoCard(
         $('suksesKontenBox'),
@@ -1399,6 +1481,18 @@
     gTotal.appendChild(cSiap);
     sPanel.appendChild(gTotal);
     box.appendChild(sPanel);
+
+    // 2b. Kartu Grup Komunitas Afiliator (tampil jika akun Aktif & link grup diisi di Admin)
+    var gWrap = el('div');
+    renderGrupAfiliatorCard(gWrap, res.linkGrupAfiliator || '');
+    if (gWrap.childNodes.length) {
+      var gPanel = el('div', 'panel');
+      gPanel.style.padding = '16px';
+      while (gWrap.firstChild) gPanel.appendChild(gWrap.firstChild);
+      var gCardInner = gPanel.querySelector('.grup-card');
+      if (gCardInner) gCardInner.style.marginBottom = '0';
+      box.appendChild(gPanel);
+    }
 
     // 3. Bank Konten Google Drive & Aturan Wajib
     var kWrap = el('div');
