@@ -182,8 +182,29 @@
     font-size: 13px; color: var(--text); white-space: pre-line;
     margin: 0 0 12px; line-height: 1.55; word-break: break-word;
   }
-  .konten-aksi { display: flex; gap: 8px; flex-wrap: wrap; }
-  .konten-aksi .btn { flex: 1 1 160px; height: 42px; font-size: 13.5px; margin-top: 0; }
+  /* Grid 2 kolom sama lebar; spesifisitas diperkuat agar tidak tertimpa .btn.sekunder / .btn.wa di bawah */
+  .konten-aksi {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    align-items: stretch;
+  }
+  .konten-aksi .btn,
+  .konten-aksi .btn.primary,
+  .konten-aksi .btn.sekunder,
+  .konten-aksi .btn.wa {
+    width: 100%;
+    min-height: 44px;
+    height: auto;
+    padding: 10px 12px;
+    font-size: 13.5px;
+    line-height: 1.25;
+    margin-top: 0;
+  }
+  /* Tombol Konfirmasi / setor via WA selalu mengambil lebar penuh di baris atas */
+  .konten-aksi .btn.wa {
+    grid-column: 1 / -1;
+  }
 
   /* Kartu Grup Komunitas Afiliator */
   .grup-card {
@@ -198,8 +219,24 @@
   .grup-desc {
     font-size: 13px; color: var(--text); margin: 0 0 12px; line-height: 1.5;
   }
-  .grup-aksi { display: flex; gap: 8px; flex-wrap: wrap; }
-  .grup-aksi .btn { flex: 1 1 160px; height: 42px; font-size: 13.5px; margin-top: 0; }
+  /* Grid 2 kolom sama lebar sejajar atas-bawah dan tinggi seragam */
+  .grup-aksi {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    align-items: stretch;
+  }
+  .grup-aksi .btn,
+  .grup-aksi .btn.primary,
+  .grup-aksi .btn.sekunder {
+    width: 100%;
+    min-height: 44px;
+    height: auto;
+    padding: 10px 12px;
+    font-size: 13.5px;
+    line-height: 1.25;
+    margin-top: 0;
+  }
 
   /* Form Inputs */
   .field { margin-bottom: 14px; min-width: 0; }
@@ -429,6 +466,8 @@
     .grid2 { grid-template-columns: 1fr; gap: 0; }
     .stats-grid { grid-template-columns: repeat(2, 1fr); }
     .tabs button { font-size: 12.8px; padding: 9px 8px; }
+    /* Pada layar sempit, seluruh tombol kartu ditumpuk 1 kolom penuh agar lega ditekan */
+    .konten-aksi, .grup-aksi { grid-template-columns: 1fr; }
   }
 </style>
 </head>
@@ -1088,6 +1127,21 @@
     }
 
     var aksi = el('div', 'konten-aksi');
+    // Tombol WA diletakkan paling atas (lebar penuh) agar urutan fokus keyboard & tampilan selaras
+    var waNum = String(nomorWaAdmin || '').replace(/\D/g, '');
+    if (waNum) {
+      var teksWa = 'Halo Admin AURUM, saya partner ' +
+        ((profilObj && profilObj.nama) ? (profilObj.nama + ' (' + profilObj.id + ')') : 'baru') +
+        ' ingin bertanya / konfirmasi setor konten video promosi.\n' +
+        'Jenis konten: Video Biasa / Video Talking Head\nLink konten: ';
+      var aWa = el('a', 'btn wa', 'Konfirmasi / setor via WA');
+      aWa.href = 'https://wa.me/' + waNum + '?text=' + encodeURIComponent(teksWa);
+      aWa.target = '_blank';
+      aWa.rel = 'noopener noreferrer';
+      aksi.appendChild(aWa);
+    }
+
+    // Dua tombol akses Drive diletakkan sejajar sama lebar di baris bawah
     if (amanHttps(link)) {
       var aDrive = el('a', 'btn primary', 'Buka Bank Konten Drive');
       aDrive.href = link;
@@ -1103,19 +1157,6 @@
       aksi.appendChild(bSalinDrive);
     } else {
       card.appendChild(el('p', 'bantu', 'Link folder Google Drive Bank Konten belum diatur oleh admin.'));
-    }
-
-    var waNum = String(nomorWaAdmin || '').replace(/\D/g, '');
-    if (waNum) {
-      var teksWa = 'Halo Admin AURUM, saya partner ' +
-        ((profilObj && profilObj.nama) ? (profilObj.nama + ' (' + profilObj.id + ')') : 'baru') +
-        ' ingin bertanya / konfirmasi setor konten video promosi.\n' +
-        'Jenis konten: Video Biasa / Video Talking Head\nLink konten: ';
-      var aWa = el('a', 'btn wa', 'Konfirmasi / setor via WA');
-      aWa.href = 'https://wa.me/' + waNum + '?text=' + encodeURIComponent(teksWa);
-      aWa.target = '_blank';
-      aWa.rel = 'noopener noreferrer';
-      aksi.appendChild(aWa);
     }
 
     if (aksi.childNodes.length) card.appendChild(aksi);
