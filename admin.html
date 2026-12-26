@@ -3423,10 +3423,10 @@
     buatFieldPengaturan(p1, 'LINK_LYNK', 'Link Profil / Produk Lynk.id AURUM', 'text', 'https://lynk.id/...', 'Opsional. Muncul sebagai tautan di halaman pendaftaran afiliator.');
     grid.appendChild(p1);
 
-    // Card 2: Keterangan & Template Promosi
+    // Card 2: Keterangan, Template Promosi & Link Grup
     var p2 = el('div', 'panel');
-    p2.appendChild(el('h2', '', 'Keterangan & Template Promosi'));
-    p2.appendChild(el('p', 'ket', 'Teks yang tampil di halaman pendaftaran afiliator dan tombol salin promosi.'));
+    p2.appendChild(el('h2', '', 'Keterangan, Promosi & Grup'));
+    p2.appendChild(el('p', 'ket', 'Teks pendaftaran, template promosi, dan link grup komunitas afiliator.'));
 
     buatFieldPengaturan(
       p2,
@@ -3444,6 +3444,31 @@
       DEFAULT_PROMOSI,
       'Gunakan {link} untuk link referral afiliator dan {nama} untuk nama afiliator.'
     );
+
+    var wrapUjiGrup = el('div');
+    wrapUjiGrup.style.margin = '-6px 0 4px';
+    function renderTombolGrup(url) {
+      wrapUjiGrup.textContent = '';
+      if (amanHttps(url)) {
+        var aGrup = el('a', 'btn mini garis', 'Uji buka link grup \u2197');
+        aGrup.href = url;
+        aGrup.target = '_blank';
+        aGrup.rel = 'noopener noreferrer';
+        wrapUjiGrup.appendChild(aGrup);
+      }
+    }
+
+    buatFieldPengaturan(
+      p2,
+      'LINK_GRUP_AFILIATOR',
+      'Link Grup Afiliator',
+      'text',
+      'chat.whatsapp.com/... atau t.me/...',
+      'Opsional (kosong = tombol disembunyikan). Boleh tempel tanpa https:// (otomatis ditambahkan). Hanya tampil setelah daftar atau lolos verifikasi Cek Komisi & akun Aktif.',
+      renderTombolGrup
+    );
+    renderTombolGrup((data.pengaturan && data.pengaturan.LINK_GRUP_AFILIATOR) || '');
+    p2.appendChild(wrapUjiGrup);
     grid.appendChild(p2);
 
     // Card 3: Bank Konten & Tarif Berjenjang
